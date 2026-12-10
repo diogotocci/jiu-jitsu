@@ -1,0 +1,502 @@
+QUESTIONÁRIO APP JIU-JITSU
+Respondido por: Davi Caramalho
+Data: 10/12/2026
+
+== 1. VOCÊ E A ACADEMIA ==
+
+1.1 ★ Qual o nome da academia/equipe e onde fica? Existe mais de uma unidade ou filial?
+R: Equipe Soul Fighters. A academia que dou aula fica na tijuca próximo a praça sães peña, no Rio de Janeiro tem mais 3 academias com a mesma equipe. Uma na Tijuca próxima ao metro da Uruguai, uma na Barra e outra no Recreio. Também dou aula dentro do Colégio Santa Teresa de Jesus, na Tijuca
+
+1.2 Qual a sua graduação e há quanto tempo dá aula?
+R: Faixa preta, dou aula a 7 anos
+
+1.3 ★ Quantos alunos ativos você tem hoje? E quantos espera ter daqui a 1 e 3 anos?
+R: Hoje tenho 50, em 1 ano espero chegar a 80. Em 3 anos a 150
+
+1.4 Quantos professores, instrutores ou monitores dão aula com você? Quais as graduações deles?
+R: 2 Instrutores Faixa Azul
+
+1.5 A academia é filiada a alguma federação ou confederação? Qual?
+R: [CBJJ/IBJJF]
+
+1.6 ★ Quais modalidades e tipos de aula existem?
+R: [Gi (com kimono); No-gi; Kids; Iniciantes; Defesa pessoal; Particular]
+
+1.7 ★ Hoje, como você controla presença, evolução e graduação dos alunos? Caderno, planilha, app, memória?
+R: Hoje o controle é todo na memória
+
+1.8 Você já usou algum app de academia (ex.: de check-in, mensalidade, gestão)? O que gostou e o que odiou?
+R: Nunca usei
+
+== 2. OBJETIVOS DO APP ==
+
+2.1 ★ Em uma frase: qual o principal problema que o app resolve para VOCÊ, professor?
+R: Acompanhar a evolução do aluno (frequência, o que precisa trabalhar, quantas aulas faltam para avaliação)
+
+2.2 ★ Em uma frase: qual o principal valor do app para o ALUNO?
+R: Saber exatamente como está dentro dos treinos, com feedbacks objetivos. Saber oque está acertando ou errando e ter uma barra de progresso
+
+2.3 Daqui a 6 meses, o que precisaria acontecer para você dizer "o app deu certo"?
+R: Os alunos estarem utilizando e comentando como algo legal, não uma obrigação. E eu ter dados objetivos a respeito de cada aluno para acompanhamento
+
+2.4 Existe algum objetivo de negócio por trás? (reter alunos, atrair novos, profissionalizar a academia, vender o app para outras academias)
+R: [Reter alunos; Atrair alunos novos; Profissionalizar a gestão; Vender para outras academias no futuro]
+
+2.5 ★ O app é só para a sua academia ou você imagina outras academias/professores usando também?
+R: A ideia inicial é só para minha academia, mas no futuro com o app funcionando penso em vender para outras academias
+
+2.6 Tem alguma coisa que o app NÃO deve fazer de jeito nenhum?
+R: Os dados de cada aluno tem que ser particulares
+
+== 3. QUEM USA E QUEM PODE O QUÊ ==
+
+3.1 ★ Além de você, quem mais vai usar a versão professor?
+R: [Só eu; Monitores / faixas avançadas que ajudam]
+
+3.2 ★ O que cada um desses perfis pode fazer? Monte uma lista por perfil.
+R: Monitor- Pode dar presença e comentários de comportamento
+Professor- Pode fazer tudo
+
+3.3 Um aluno pode ser também professor/monitor (ex.: faixa-marrom que ajuda nas aulas kids)? Como deve funcionar?
+R: Caso um aluno também tenha função como monitor ou algo do tipo precisará criar outro perfil para exercer essa função
+
+3.4 ★ Quem cadastra o aluno no app? Só o professor, ou o aluno pode se cadastrar sozinho e o professor aprova?
+R: [Aluno se cadastra e professor aprova]
+
+3.5 Como o aluno entra no app (login)?
+R: [E-mail e senha]
+
+3.6 ★ Crianças vão usar o app? Ou só os pais/responsáveis?
+R: [Pai/mãe usa por ela]
+
+3.7 Um responsável pode ter mais de um filho cadastrado e ver todos num só login?
+R: Pode
+
+3.8 ★ O que acontece quando um aluno sai da academia? Some do app, fica arquivado, mantém o histórico se voltar?
+R: Fica arquivado, pode ter uma aba de alunos inativados
+
+3.9 Um aluno que treina em outra academia ou é visitante pode ter presença registrada?
+R: Não, o app é pra controlar somente meus alunos
+
+== 4. CADASTRO DO ALUNO ==
+
+4.1 ★ Quais dados do aluno você precisa guardar? Marque e comente.
+R: [Nome; Apelido; Foto; Data de nascimento; Telefone / WhatsApp; Peso; Contato de emergência; Responsável (para menores); Informações de saúde / lesões; Data de início na academia; Data de início no jiu-jitsu; Academia anterior; Objetivo do aluno (competir, saúde, defesa pessoal…)] Quantas vezes treina na semana
+Plano de saúde / Onde levar em caso de emergência
+
+4.2 ★ Quando chega um aluno que já tem faixa (veio de outra academia), como você registra? Lança só a faixa e grau atual, ou também o histórico (datas, presenças anteriores)?
+R: Registro com grau e faixa atual com observação que veio de outra academia
+
+4.3 Ao cadastrar um aluno já graduado, você precisa informar "quantas aulas ele já tem nesta faixa" para a barra não começar do zero?
+R: Não precisa, quero poder ajustar a barra manualmente
+
+4.4 O aluno pode editar os próprios dados (foto, telefone)? Quais sim e quais não?
+R: Sim, dados pessoais podem se alterados pelo próprio aluno. Dados referente ao jiu-jitsu somente o professor pode alterar
+
+4.5 Lesões e restrições: você quer registrar? Quem pode ver (só professores, o aluno também)?
+R: Lesões e restrições médicas quero poder registrar mas sem o aluno poder ver
+
+4.6 Você quer registrar o peso/categoria do aluno para competição?
+R: Sim
+
+4.7 Quer marcar alunos com etiquetas/grupos? (ex.: competidor, bolsista, turma da manhã, feminino)
+R: Seria bom poder criar grupos para enquadrar os alunos, somente para o professor ver. Com objetivo de controlar quantos alunos de cada grupo estão ativos
+
+== 5. TURMAS, HORÁRIOS E AULAS ==
+
+5.1 ★ Qual é a grade de horários atual? Liste dias, horários, tipo de aula e professor.
+R: Atualmente na Academia Energizer Sports- Segunda, Quartas e Sextas de 18 as 20h Turma de adulto professor Bernardo Belfort e Terça e Quinta 21 as 22h Professor Davi Caramalho.
+
+No colégio Santa Teresa de Jesus- Terças e Quintas 17:40 as 18:20 Turma Baby Professor Davi Caramalho, Instrutor Fabiano
+17:50 as 18:40 Professor Davi Caramalho, Instrutor Guilherme
+
+5.2 ★ O aluno é matriculado numa turma fixa ou pode treinar em qualquer horário?
+R: [Qualquer horário]
+
+5.3 Existem planos com limite de aulas por semana (ex.: 2x ou 3x)? O app deve controlar isso?
+R: Não existe e essa não é a função do app
+
+5.4 ★ As aulas no app devem existir como "agenda" (o professor abre a aula do dia e chama a lista), ou a presença é solta, só uma data?
+R: Deve existir um calendário com todas as aulas e a presença deve ser referente a cada aula
+
+5.5 ★ Uma pessoa pode fazer duas aulas no mesmo dia (ex.: gi e no-gi seguidos)? Conta como 1 ou 2 presenças?
+R: Pode fazer quantas aulas quiser e cada aula conta uma presença
+
+5.6 Você quer registrar o conteúdo da aula (técnicas ensinadas no dia)? Os alunos veriam isso?
+R: Sim quero registrar o conteúdo das aulas da semana e quero que seja visível para os alunos
+
+5.7 Aulas canceladas, feriados e mudanças de horário: precisa avisar os alunos pelo app?
+R: Seria bom poder fazer essas alterações no APP
+
+5.8 Aulas particulares ou seminários contam presença para graduação?
+R: [Sim, igual a aula normal]
+
+5.9 Open mat / treino livre conta presença para graduação?
+R: [Sim]
+
+== 6. PRESENÇA ==
+
+6.1 ★ Quem marca a presença?
+R: [Professor marca na lista]
+
+6.2 ★ Descreva como seria o momento ideal de dar presença no final (ou começo) da aula. Quanto tempo você aceita gastar nisso?
+R: O ideal seria marcar no final da aula vendo a foto do treino
+
+6.3 Se você esquecer de dar presença no dia, pode lançar depois? Até quantos dias depois?
+R: Posso lançar depois, até o fim da semana
+
+6.4 O aluno pode contestar uma presença que ficou faltando? Como?
+R: Não pode, caso eu esqueça deve mandar mensagem pelo whatsapp
+
+6.5 Atraso conta presença? Saiu no meio da aula conta?
+R: Conta sempre
+
+6.6 ★ Falta deve ser registrada (ex.: aluno de turma fixa que não veio), ou só presença importa?
+R: Só presença importa
+
+6.7 Você quer ver frequência por período? (ex.: presenças no mês, média por semana, sequência de semanas treinando)
+R: [Presenças no mês; Média por semana; Sequência (streak); Comparação com mês anterior; Alerta de quem sumiu]
+
+6.8 Quer receber alerta de aluno sumido? Depois de quantos dias sem treinar?
+R: Quero receber alerta de aluno sumido, 1 semana quero receber o alerta
+
+6.9 ★ As presenças contam para a graduação atual e "zeram" quando o aluno troca de grau ou de faixa? Ou acumulam?
+R: O aluno deve ter as 2 visões, quantas presenças tem naquela graduação ( como informação principal) e em uma aba separada as presenças totais
+
+6.10 O aluno vê o histórico completo de presenças (lista de datas) ou só o total?
+R: Só o total
+
+== 7. FEEDBACK EM CADA AULA ==
+
+7.1 ★ Você vai dar feedback para todo aluno em toda aula, ou só quando tiver algo a dizer?
+R: [Só quando tiver algo]
+
+7.2 ★ Como você prefere escrever o feedback?
+R: [Texto livre; Mistura]
+
+7.3 Se tivesse frases prontas/atalhos, quais seriam? Liste as que você mais fala.
+R: (ainda não sei)
+
+7.4 ★ Você quer dar uma nota por aula? Em quais critérios?
+R: Não quero dar nota por aula
+
+7.5 O feedback pode ser positivo e negativo? Quer diferenciar visualmente (ex.: verde "mandou bem" / laranja "melhorar")?
+R: Sim, pode ser positivo e negativo. A diferença visual é boa
+
+7.6 ★ Você disse que o comentário da aula pode sumir depois de alguns dias. Quantos dias? Some para o aluno e para você também, ou você continua vendo o histórico?
+R: Some ao fim da semana e não fica no histórico
+
+7.7 Por que o feedback deve sumir? (pra não acumular, pra focar no recente, privacidade?)
+R: Pra não acumular e deixar o aplicativo mais limpo
+
+7.8 Outros professores/monitores podem dar feedback? O aluno vê quem escreveu?
+R: Monitores/ Instrutores podem dar feedback mas o aluno não sabe quem foi
+
+7.9 O aluno pode responder ou reagir ao feedback (ex.: curtir, perguntar)?
+R: [Pode responder com texto]
+
+7.10 O aluno é notificado quando recebe feedback novo?
+R: Sim
+
+7.11 Um feedback da aula pode ser "promovido" para comentário fixo (pontos a melhorar) com um toque?
+R: Pode
+
+7.12 ★ Existe algum feedback que só os professores veem (nota interna)?
+R: Sim, pode ter uma aba dentro do perfil do aluno que só os professores conseguem ver para anotações
+
+== 8. COMENTÁRIOS FIXOS E PONTOS A MELHORAR ==
+
+8.1 ★ Como você imagina a aba de comentários fixos? Uma lista de pontos, um texto corrido, categorias?
+R: Imagino com categorias para texto corrido
+
+8.2 ★ Os pontos a melhorar seguem categorias? Quais?
+R: Não, dentro dos pontos a melhorar irei indicar oque deve
+
+8.3 Um ponto pode ser marcado como "resolvido/superado"? O aluno vê o histórico do que já melhorou?
+R: Não
+
+8.4 Além de pontos a melhorar, quer registrar pontos fortes?
+R: Sim, quero uma aba para registrar pontos positivos
+
+8.5 Quantos pontos fixos um aluno costuma ter ao mesmo tempo? Tem limite?
+R: (ainda não sei)
+
+8.6 Com que frequência você revisaria os comentários fixos de cada aluno? (toda semana, todo mês, perto da avaliação)
+R: A revisão será feita de forma continua, mas seria interessante um lembrete caso um aluno passe 1 mes sem atualização (ainda não sei)
+
+8.7 ★ Os pontos a melhorar influenciam a barra de progresso ou a avaliação? Como?
+R: Sim, eles podem ser uma barreira. Para prosseguir precisa superar aquele ponto
+
+8.8 Quer sugerir vídeos/técnicas para o aluno estudar junto de cada ponto?
+R: Sim, quero uma aba de sugestão
+
+== 9. FAIXAS, GRAUS E GRADUAÇÃO ==
+
+9.1 ★ Quais faixas existem na sua academia para adultos? E para crianças?
+R: Criança: Branca, Cinza com Branco, Cinza, Cinza com Preto, Amarela com branco, Amarela, Amarela com Preto, Laranja com branco, Laranja, Laranja com Preto, Verde com Branca, Verde, Verde com Preta
+
+Adultos: Branca, Azul, Roxa, Marrom, Preta
+
+9.2 ★ Quantos graus por faixa? É igual para todas as faixas?
+R: 4 Graus por faixa, igual para todas as faixas. Quero implementar graus coloridos para as crianças mas ainda não tem nada definido
+
+9.3 Quais as idades mínimas por faixa e as regras de transição de kids para adulto (ex.: 16 anos)?
+R: Sigo a tabela da IBJJF
+
+9.4 ★ Existe tempo mínimo em cada faixa e em cada grau? Escreva para cada um.
+R: Não existe tempo minimo
+
+9.5 ★ Existe número mínimo de aulas para cada grau e cada faixa? Escreva para cada um.
+R: Para grau não existe, para faixa sim. Crianças graduam uma vez ao ano. Adulto:
+Branca para Azul: 80 aulas
+Azul para Roxa: 200 aulas
+Roxa para Marrom: 200 aulas
+Marrom para Preta: 200 aulas
+
+Não quero algo travado, eu preciso ter permissão para alterar manualmente
+
+9.6 ★ O que pesa mais na decisão de dar um grau: tempo, quantidade de aulas, técnica, competição, comportamento, avaliação? Dê pesos se puder.
+R: Presença 50%, Dedicação/ Comprometimento 30%, Técnica 20%
+
+9.7 Quem pode dar graus e faixas? Só você? Outros professores?
+R: Só eu
+
+9.8 ★ As graduações acontecem em datas fixas (cerimônia/evento de graduação) ou a qualquer momento?
+R: [Os dois: graus a qualquer momento, faixas em evento]
+
+9.9 Você quer que o app registre o histórico de graduações do aluno (data de cada grau e faixa, quem graduou)?
+R: Sim
+
+9.10 Ao dar um grau ou faixa, o aluno recebe algo no app? (parabéns, certificado digital, post para compartilhar)
+R: [Notificação de parabéns; Certificado digital; Imagem para compartilhar no Instagram] Medalha de conquista dentro do app
+
+9.11 Competir e ganhar medalha ajuda na graduação? Como?
+R: Competir entra como ponto dentro da categoria de dedicação e comprometimento
+
+9.12 Pode existir regressão (perder grau)? Ou pausa (ex.: aluno lesionado não perde progresso)?
+R: Não existe regressão. Somente no caso dos graus coloridos das crianças caso eu implemente
+
+== 10. BARRA DE PROGRESSO ==
+
+10.1 ★ Para onde a barra aponta: próximo GRAU ou próxima FAIXA? Ou duas barras?
+R: [Próximo grau]
+
+10.2 ★ Qual é a conta da barra? Explique com um exemplo numérico.
+R: Por exemplo da azul para roxa precisa de no minimo 200 aulas então para passar de grau são aproximadamente 50 aulas, a barra sobe proporcional as presenças, mas quero ter a opção de pausar o progresso caso  tenha algum ponto de melhoria mais sério pendente
+
+10.3 ★ A barra sobe só com presença (automático), só quando você mexe (manual), ou os dois?
+R: [Presença + ajuste do professor]
+
+10.4 ★ Se o professor pode ajustar, como seria? Dar um bônus (+5%), travar a barra, definir o valor na mão?
+R: O professor pode dar bônus, travar a barra e definir na mão
+
+10.5 ★ O que acontece quando a barra chega a 100%? O aluno é graduado automaticamente, entra numa fila para avaliação, ou o professor decide?
+R: [Fica "apto para avaliação" e o professor decide]
+
+10.6 ★ A barra pode chegar a 100% e o aluno ainda não ser graduado? Como explicar isso pro aluno sem frustrar?
+R: Pode aparecer uma mensagem que ele está apto para avaliação e o professor irá marcar com ele
+
+10.7 A barra pode diminuir? Em que situações?
+R: Sim, a barra pode diminuir. Caso o aluno falte 2 semanas em sequência a barra deve diminuir o equivalente a uma, e o professor deve poder diminuir manualmente
+
+10.8 ★ O aluno deve ver números exatos ("faltam 12 aulas") ou só a porcentagem?
+R: [Só %]
+
+10.9 Existe uma meta diferente por aluno? (ex.: aluno de 2x por semana tem meta diferente de quem vem 5x)
+R: (ainda não sei)
+
+10.10 As regras (aulas por grau, tempo mínimo) devem ser configuráveis por você no app, ou fixas?
+R: Devem ser configuráveis. Não pretendo mudar com frequência mas é algo que precisa de ajustes
+
+10.11 Como fica a barra para kids? Mesma lógica ou outra?
+R: Mesma lógica
+
+10.12 ★ O professor deve ter uma tela com todos os alunos ordenados por progresso (quem está perto de graduar)?
+R: Sim
+
+== 11. AVALIAÇÃO E EXAME DE GRADUAÇÃO ==
+
+11.1 ★ O que é a "avaliação" hoje? Uma prova técnica, observação no treino, banca com outros professores?
+R: Pode acontecer de várias formas, uma observação no treino, uma avaliação técnica formal, posso pedir opinião de outros professores
+
+11.2 ★ Existe um currículo/lista de técnicas exigidas por grau ou faixa? Pode listar ou mandar o arquivo?
+R: Ainda estou desenvolvendo, deixe um espaço para eu adicionar isso no futuro
+
+11.3 Quer usar o app para fazer a avaliação (checklist de técnicas: passou / não passou)?
+R: não quero usar o app para isso
+
+11.4 Avaliação tem nota? Aluno pode reprovar? Quando pode fazer de novo?
+R: Tem nota mas só para o professor saber, o aluno não reprova mas pode ser exigido que ele refaça em 1 mês
+
+11.5 O aluno vê o resultado detalhado da avaliação no app?
+R: Não
+
+11.6 A avaliação tem custo/taxa? O app precisa controlar pagamento disso?
+R: Não
+
+11.7 Você agenda avaliações para uma data específica e convoca alunos? Como avisaria?
+R: Dentro da própria aula faria a avaliação dele
+
+== 12. O QUE O ALUNO VÊ ==
+
+12.1 ★ Liste o que o aluno vê na tela inicial, em ordem de importância.
+R: 1- Barra de progresso, 2-Mural de avisos, 3- Pontos a melhorar, 4- Grade de aulas, 5- Quantas presenças tem naquela graduação
+
+12.2 O aluno vê a própria faixa desenhada (com os graus) no perfil?
+R: Sim
+
+12.3 ★ O aluno pode ver outros alunos? (lista da turma, faixas, presença dos colegas)
+R: [Vê lista de colegas]
+
+12.4 ★ Ranking ou gamificação (medalhas por sequência de treinos, metas do mês) motiva ou atrapalha na sua academia?
+R: Seria interessante uma gamificação individual, medalhas por conquistas, mas sem comparação entre os alunos
+
+12.5 O aluno pode definir metas pessoais (ex.: treinar 3x por semana)?
+R: Não
+
+12.6 O aluno pode fazer anotações próprias (diário de treino, técnicas que aprendeu)?
+R: Pode
+
+12.7 O aluno vê a grade de horários e pode confirmar que vai na aula?
+R: Sim
+
+12.8 Quer um mural/avisos da academia (eventos, feriados, campeonatos)?
+R: Sim
+
+12.9 Algo que o aluno NÃO pode ver de jeito nenhum?
+R: Nenhuma informação referente a outros alunos
+
+== 13. O QUE O PROFESSOR VÊ ==
+
+13.1 ★ Liste o que você quer ver ao abrir o app, em ordem de importância.
+R: 1- Atalho para lista de alunos, 2- Grade de aulas pra dar presença, 3- Alunos perto de graduar, 4- Alunos sumidos
+
+13.2 Que relatórios você quer? (frequência mensal, alunos novos, desistências, graduações do ano)
+R: [Frequência por aluno; Frequência por turma/horário; Alunos que pararam; Quem está apto a graduar]
+
+13.3 ★ Você usaria o app mais no celular, tablet ou computador?
+R: [Celular; Todos]
+
+13.4 Quer exportar dados (planilha, PDF) para algo?
+R: Exportação para planilha como forma de backup, e PDF para enviar relatórios a alunos ou outro professor
+
+13.5 Quer buscar/filtrar alunos (por faixa, turma, idade, sumidos)? Quais filtros?
+R: Tempo na academia, Frequência, Idade, Faixa
+
+== 14. NOTIFICAÇÕES E COMUNICAÇÃO ==
+
+14.1 ★ Que avisos o ALUNO deve receber?
+R: [Novo feedback; Está perto da avaliação; Lembrete de aula; Faz tempo que não treina; Avisos da academia]
+
+14.2 Que avisos o PROFESSOR deve receber?
+R: [Aluno atingiu 100%; Aluno sumido; Aniversário do aluno; Novo cadastro para aprovar; Resumo semanal]
+
+14.3 ★ O app deve ter chat/mensagens, ou a comunicação continua no WhatsApp?
+R: [Continua no WhatsApp]
+
+14.4 Tem horários em que o app NÃO deve mandar notificação?
+R: Sim, o App só deve enviar notificações de 6h as 22h
+
+== 15. CRIANÇAS (KIDS) ==
+
+15.1 Quantos alunos kids você tem e de que idades?
+R: Tenho 30 alunos kids entre 4 e 12 anos
+
+15.2 ★ Kids tem sistema de progresso diferente (ex.: comportamento pesa mais, faixas de cor)?
+R: Para kids o comportamento tem uma importância maior
+
+15.3 O feedback para criança vai para o responsável? Escrito de outro jeito?
+R: O feedback vai para o responsável, escrito
+
+15.4 Quer registrar autorização dos pais (uso de imagem, termo de responsabilidade)?
+R: Não
+
+== 16. MENSALIDADE E FINANCEIRO ==
+
+16.1 ★ O app deve cuidar de mensalidade/pagamento? Ou fica fora por enquanto?
+R: [Fora do app]
+
+16.2 Inadimplente pode continuar usando o app/registrando presença?
+R: (ainda não sei)
+
+16.3 Como você cobra hoje (PIX, cartão, dinheiro, sistema)? Quais planos existem e quais valores?
+R: (ainda não sei)
+
+16.4 Vende produtos (kimono, faixa, camisa)? Quer isso no app algum dia?
+R: (ainda não sei)
+
+== 17. COMPETIÇÕES E EVENTOS ==
+
+17.1 ★ Quer registrar campeonatos e resultados dos alunos (medalhas, categorias)?
+R: Campeonatos podem ser registrado no quadro de avisos como um evento
+
+17.2 Os alunos veriam o próprio cartel de lutas e medalhas no perfil?
+R: (ainda não sei)
+
+17.3 Quer organizar inscrição de alunos em campeonatos/eventos pelo app?
+R: Não
+
+17.4 Existem eventos internos (seminário, graduação, confraternização) que o app deveria divulgar ou controlar presença?
+R: Deveria divulgar no quadro de avisos e controlar presença ( conta como aula)
+
+== 18. PRIVACIDADE E DADOS ==
+
+18.1 Quem é o "dono" dos dados dos alunos: você, a academia, um sócio?
+R: Eu
+
+18.2 O aluno pode pedir para apagar a conta e os dados? O que deve acontecer com o histórico?
+R: Sim, o aluno pode pedir para ter dados excluídos, nesse caso não teremos acesso a mais nada
+
+18.3 Feedback escrito pode ser sensível. Alguém além do aluno e dos professores pode ver?
+R: Não, só o professor e o aluno que recebeu o feedback
+
+18.4 Fotos de alunos e de aulas: podem aparecer no app? Precisa de autorização?
+R: (ainda não sei)
+
+== 19. USO NO DIA A DIA ==
+
+19.1 ★ Tem internet (Wi-Fi ou sinal bom) dentro da academia?
+R: [Sim, boa]
+
+19.2 Os alunos têm mais iPhone ou Android? E os professores?
+R: [Não sei]
+
+19.3 ★ Em que momento você usaria o app: durante a aula, logo depois, em casa à noite?
+R: Usaria em todos o momentos
+
+19.4 Você toparia testar versões iniciais com alguns alunos antes de liberar para todos? Quais alunos seriam bons testadores?
+R: Sim, testaria primeiro com alunos que possuo mais intimidade
+
+== 20. VISUAL E IDENTIDADE ==
+
+20.1 ★ A academia tem logo, cores e nome que devem aparecer no app? Pode mandar os arquivos?
+R: Sim, vou enviar
+
+20.2 Qual o nome do app? Tem ideias?
+R: (ainda não sei)
+
+20.3 Que sensação o app deve passar? (sério e tradicional, moderno, divertido, competitivo)
+R: Sensação séria e moderna
+
+20.4 Algum app que você acha bonito ou fácil de usar, de qualquer área, para servir de referência?
+R: Instagram. Tela inicial com as principais informações, algumas outras opções na barra inferior
+
+20.5 Tema escuro, claro ou tanto faz?
+R: [Segue o celular]
+
+== 21. PRIORIDADES ==
+
+21.1 ★ Se a primeira versão pudesse ter só 3 funções, quais seriam?
+R: Presença, feedback por aula, comentário fixo
+
+21.2 ★ Ordene por importância (1 = mais importante): presença, feedback por aula, comentários fixos, barra de progresso, graduação/histórico, avaliação técnica, avisos, financeiro, competições.
+R: Presença, Feedback por aulas, Barra de progresso, Comentário fixo, Avisos, Relatórios, Grade de Aulas, Mural de avisos,
+
+21.3 O que pode ficar para uma segunda versão sem problema nenhum?
+R: Avisos, Relatórios, Grade de Aulas, Mural de avisos,
+
+21.4 Existe uma data ideal para começar a usar (ex.: início do semestre, próxima graduação)?
+R: Inicio do ano
+
+21.5 ★ Tem algo que não foi perguntado aqui e que você acha importante? Escreva tudo.
+R: (ainda não sei)
