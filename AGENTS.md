@@ -1,6 +1,6 @@
 # AGENTS.md — jiu-jitsu
 
-Webapp para uma academia de jiu-jitsu, com duas versões: **professor** (cadastra alunos, registra presença e feedback, acompanha avaliações) e **aluno** (vê presenças, comentários e o progresso até a próxima graduação). Os requisitos estão sendo levantados com o professor; a stack ainda não foi escolhida.
+Webapp para uma academia de jiu-jitsu, com duas versões: **professor** (cadastra alunos, registra presença e feedback, acompanha avaliações) e **aluno** (vê presenças, comentários e o progresso até a próxima graduação). Os requisitos levantados com o professor estão em `docs/requisitos.md` (respostas brutas em `docs/respostas-professor/`); a stack ainda não foi escolhida.
 
 Este arquivo é lido automaticamente por Claude Code (via `CLAUDE.md`), Codex, Cursor, Gemini CLI, Copilot e outros agentes. **As regras daqui têm precedência sobre as skills.**
 
