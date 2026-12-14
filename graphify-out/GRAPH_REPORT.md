@@ -1,17 +1,17 @@
-# Graph Report - jiu-jitsu  (2026-12-10)
+# Graph Report - jiu-jitsu  (2026-12-14)
 
 ## Corpus Check
-- 17 files · ~10,709 words
+- 18 files · ~10,847 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 3)
 
 ## Summary
-- 161 nodes · 164 edges · 15 communities (11 shown, 4 thin omitted)
+- 163 nodes · 166 edges · 15 communities (11 shown, 4 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f6e7ce89`
+- Built from commit: `a6fcb736`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -72,16 +72,16 @@ Cohesion: 0.18
 Nodes (3): hook, repoRoot, sync
 
 ### Community 5 - "ci.yml"
-Cohesion: 0.17
-Nodes (11): concurrency, cancel-in-progress, group, jobs, name, on, pull_request, push (+3 more)
+Cohesion: 0.18
+Nodes (10): concurrency, cancel-in-progress, group, name, on, pull_request, push, permissions (+2 more)
 
 ### Community 6 - "steps"
-Cohesion: 0.22
-Nodes (9): runs-on, steps, timeout-minutes, check, name, run, uses, with (+1 more)
+Cohesion: 0.20
+Nodes (10): runs-on, steps, timeout-minutes, jobs, check, name, run, uses (+2 more)
 
 ### Community 7 - "Requisitos do app"
-Cohesion: 0.13
-Nodes (12): 1. Regras sempre ativas e skills — use sem esperar o usuário pedir, 2. Git: o agente commita, faz push e abre PR; o Diogo faz o merge, 3. Projeto, 4. Manutenção das skills, AGENTS.md — jiu-jitsu, Mapeamento de nomes (skills do Superpowers), 1. Contexto, 2. Objetivos (+4 more)
+Cohesion: 0.12
+Nodes (13): 1. Regras sempre ativas e skills — use sem esperar o usuário pedir, 2. Git: o agente commita, faz push e abre PR; o Diogo faz o merge, 3. Projeto, 4. Manutenção das skills, AGENTS.md — jiu-jitsu, Mapeamento de nomes (skills do Superpowers), 1. Contexto, 2. Objetivos (+5 more)
 
 ### Community 8 - "scripts"
 Cohesion: 0.29
@@ -102,16 +102,16 @@ Nodes (17): 3.10 Telas iniciais [12.1, 13.1, 20.4], 3.11 Outras funções do alu
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `eslint` connect `package.json` to `agent-tooling.test.mjs`?**
-  _High betweenness centrality (0.062) - this node is a cross-community bridge._
+  _High betweenness centrality (0.061) - this node is a cross-community bridge._
 - **Should `Coding Standards` be split into smaller, more focused modules?**
   _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._
 - **Why does `3. Requisitos por área` connect `3. Requisitos por área` to `Requisitos do app`?**
-  _High betweenness centrality (0.028) - this node is a cross-community bridge._
+  _High betweenness centrality (0.030) - this node is a cross-community bridge._
 - **Should `package.json` be split into smaller, more focused modules?**
   _Cohesion score 0.12380952380952381 - nodes in this community are weakly interconnected._
-- **Why does `scripts` connect `scripts` to `package.json`?**
-  _High betweenness centrality (0.024) - this node is a cross-community bridge._
+- **Why does `Requisitos do app` connect `Requisitos do app` to `3. Requisitos por área`?**
+  _High betweenness centrality (0.025) - this node is a cross-community bridge._
 - **Should `updates` be split into smaller, more focused modules?**
   _Cohesion score 0.125 - nodes in this community are weakly interconnected._
 - **Should `Requisitos do app` be split into smaller, more focused modules?**
-  _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.11764705882352941 - nodes in this community are weakly interconnected._
