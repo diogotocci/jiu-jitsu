@@ -1,6 +1,6 @@
 # AGENTS.md — jiu-jitsu
 
-Webapp para uma academia de jiu-jitsu, com duas versões: **professor** (cadastra alunos, registra presença e feedback, acompanha avaliações) e **aluno** (vê presenças, comentários e o progresso até a próxima graduação). Os requisitos estão sendo levantados com o professor; a stack ainda não foi escolhida.
+Webapp para uma academia de jiu-jitsu, com duas versões: **professor** (cadastra alunos, registra presença e feedback, acompanha avaliações) e **aluno** (vê presenças, comentários e o progresso até a próxima graduação). Requisitos em `docs/`; o MVP (cadastro de alunos, grade, presença e feedback) está em `src/`.
 
 Este arquivo é lido automaticamente por Claude Code (via `CLAUDE.md`), Codex, Cursor, Gemini CLI, Copilot e outros agentes. **As regras daqui têm precedência sobre as skills.**
 
@@ -31,14 +31,19 @@ As skills ficam em `.agents/skills/<nome>/SKILL.md` (fonte da verdade) e são es
 
 ## 3. Projeto
 - Repositório: `https://github.com/diogotocci/jiu-jitsu` · branch padrão: `main`.
-- Stack: a definir (webapp, como o time justo). Por enquanto o repositório tem só a estrutura de agentes, com Node 22+ e pnpm para lint e testes das ferramentas.
+- Stack: Next.js (App Router, TypeScript) na Vercel; Postgres (Neon pela Vercel) com Drizzle ORM; login Google com Better Auth. Node 22+ e pnpm.
+- Estrutura: `src/domain/` regras puras (datas, faixas, prazos de presença e feedback); `src/server/` acesso ao banco, uma função por operação, sempre filtrando por academia; `src/app/` telas e server actions (toda action checa o perfil com `requireStaff`/`requireTeacher`); `src/db/schema.ts` tabelas; `drizzle/` migrations geradas.
+- Login: só entra quem o professor cadastrou. O e-mail do Google é comparado com `staff.email` e `students.email` (normalizados em minúsculas) no cadastro da conta e a cada requisição.
 - Comandos:
   - `pnpm install` — instalar dependências;
-  - `pnpm test` — testes (`node --test`, em `tests/`);
+  - `pnpm dev` — rodar local (precisa de `.env`, ver `.env.example`);
+  - `pnpm test` — testes das ferramentas (`node --test`, em `tests/`) e do app (Vitest, `src/**/*.test.ts`, banco em memória com PGlite);
   - `pnpm lint` — Prettier + ESLint (regras locais em `eslint-rules/`); `pnpm lint:fix` corrige;
-  - build: ainda não existe (entra com a stack);
+  - `pnpm typecheck` e `pnpm build`;
+  - `pnpm db:generate` — gerar migration depois de mudar `src/db/schema.ts`; `pnpm db:migrate` — aplicar no banco do `DATABASE_URL`;
+  - `pnpm db:add-staff <email> "<nome>" [teacher|instructor]` — cadastrar professor ou monitor;
   - `graphify update .` — atualizar o grafo (instalar com `uv tool install graphifyy==0.9.120`); `graphify query "<pergunta>"` para descoberta. Ver `.agents/rules/graphify.md`.
-- Segurança de dependências: o Dependabot abre PR só para correções de vulnerabilidade; o CI (`.github/workflows/ci.yml`) roda lint e testes em toda PR.
+- Segurança de dependências: o Dependabot abre PR só para correções de vulnerabilidade; o CI (`.github/workflows/ci.yml`) roda lint, typecheck e testes em toda PR.
 - Privacidade: nunca usar dados reais de alunos em testes, fixtures, prints ou logs.
 - Idioma: conversas, specs, planos, backlog e este arquivo em português; código, comentários, testes, scripts, mensagens técnicas, commits e PRs em inglês (Conventional Commits). Texto do app (UI) em português, sem travessão. Detalhes em `.agents/rules/coding-standards.md`.
 
@@ -48,4 +53,22 @@ As skills ficam em `.agents/skills/<nome>/SKILL.md` (fonte da verdade) e são es
 - Adicionar: `npx skills add <owner/repo> -s <skill> -a universal --copy -y` e depois `node scripts/sync-skills.mjs`; acrescente a skill na tabela de `.agents/rules/workflow.md`.
 - Remover: apague `.agents/skills/<nome>`, tire do `skills-lock.json` e rode `node scripts/sync-skills.mjs`.
 - Skills que o CLI não instala (copiadas na mão, com referências trazidas para dentro da pasta): registrar origem, commit e licença em `.agents/VENDORED.md`.
-- Candidatas para quando a stack for escolhida: `vercel-labs/agent-skills` → `react-best-practices` e `composition-patterns` (se for React), skills do `expo/skills` (se virar app nativo).
+- Candidatas agora que a stack é Next.js: `vercel-labs/agent-skills` → `react-best-practices` e `composition-patterns`.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
