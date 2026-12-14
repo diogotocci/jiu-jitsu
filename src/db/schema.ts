@@ -1,4 +1,6 @@
-import { boolean, date, index, integer, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
+import { boolean, date, index, integer, jsonb, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
+
+import { DEFAULT_PROGRESS_RULES, type ProgressRules } from '../domain/progress';
 
 export * from './auth-schema';
 
@@ -9,6 +11,7 @@ const createdAt = () => timestamp('created_at', { withTimezone: true }).notNull(
 export const academies = pgTable('academies', {
   id: id(),
   name: text('name').notNull(),
+  progressRules: jsonb('progress_rules').$type<ProgressRules>().notNull().default(DEFAULT_PROGRESS_RULES),
   createdAt: createdAt(),
 });
 
@@ -49,6 +52,15 @@ export const students = pgTable(
     // Attendance in the current degree counts classes on or after this date.
     degreeSince: date('degree_since').notNull(),
     cameFromOtherAcademy: boolean('came_from_other_academy').notNull().default(false),
+    // Fixed comments (requirements 3.6): free text the teacher rewrites over time, no history.
+    improvementNotes: text('improvement_notes'),
+    strengthNotes: text('strength_notes'),
+    studySuggestions: text('study_suggestions'),
+    // Only staff ever see these.
+    internalNotes: text('internal_notes'),
+    // Progress bar adjustments (requirements 3.8): bonus or penalty in classes, and the lock ceiling.
+    progressAdjustment: integer('progress_adjustment').notNull().default(0),
+    progressLockedPercent: integer('progress_locked_percent'),
     archivedAt: timestamp('archived_at', { withTimezone: true }),
     createdAt: createdAt(),
   },
@@ -115,4 +127,21 @@ export const feedbacks = pgTable(
     createdAt: createdAt(),
   },
   (table) => [index('feedbacks_student_created_idx').on(table.studentId, table.createdAt)],
+);
+
+/** Degree and belt history: one row per promotion, with who gave it (requirements 3.7). */
+export const promotions = pgTable(
+  'promotions',
+  {
+    id: id(),
+    studentId: uuid('student_id')
+      .notNull()
+      .references(() => students.id, { onDelete: 'cascade' }),
+    belt: text('belt').notNull(),
+    degree: integer('degree').notNull(),
+    date: date('date').notNull(),
+    promotedBy: uuid('promoted_by').references(() => staff.id, { onDelete: 'set null' }),
+    createdAt: createdAt(),
+  },
+  (table) => [index('promotions_student_idx').on(table.studentId)],
 );
