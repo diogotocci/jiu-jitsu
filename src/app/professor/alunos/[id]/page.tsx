@@ -1,11 +1,13 @@
 import { notFound } from 'next/navigation';
 import { StudentForm } from '@/components/student-form';
-import { StudentSummary } from '@/components/student-summary';
+import { FixedCommentsForm, PromotionForm, ProgressAdjustmentForm } from '@/components/student-progress-forms';
+import { RankSummary, WeekFeedback } from '@/components/student-summary';
+import { dateInTimeZone } from '@/domain/dates';
 import { getDb } from '@/db/client';
 import { countAttendance } from '@/server/attendance';
 import { listStudentFeedback, purgeExpiredFeedback } from '@/server/feedback';
+import { listPromotions, listStudentProgress } from '@/server/progress';
 import { requireTeacher } from '@/server/session';
-import { getStudent } from '@/server/students';
 import { isUuid } from '@/server/viewer';
 import { saveStudent, toggleArchived } from '../actions';
 
@@ -13,12 +15,17 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
   const member = await requireTeacher();
   const db = getDb();
   const { id } = await params;
-  const student = isUuid(id) ? await getStudent(db, member.academyId, id) : null;
-  if (!student) notFound();
-
   const now = new Date();
+  const [row] = isUuid(id) ? await listStudentProgress(db, { academyId: member.academyId, today: dateInTimeZone(now), studentId: id }) : [];
+  if (!row) notFound();
+  const { student, progress } = row;
+
   await purgeExpiredFeedback(db, now);
-  const [attendance, feedback] = await Promise.all([countAttendance(db, student), listStudentFeedback(db, student.id, now)]);
+  const [attendance, feedback, history] = await Promise.all([
+    countAttendance(db, student),
+    listStudentFeedback(db, student.id, now),
+    listPromotions(db, student.id),
+  ]);
   const isArchived = student.archivedAt !== null;
 
   return (
@@ -27,7 +34,11 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
         <h1>{student.name}</h1>
         {isArchived ? <p className="notice">Aluno inativo. Não aparece na lista de presença.</p> : null}
       </header>
-      <StudentSummary student={student} attendance={attendance} feedback={feedback} now={now} />
+      <RankSummary student={student} progress={progress} attendance={attendance} />
+      <WeekFeedback feedback={feedback} now={now} />
+      <FixedCommentsForm student={student} />
+      <ProgressAdjustmentForm student={student} goal={progress?.goal ?? null} />
+      <PromotionForm student={student} history={history} />
       <section className="section">
         <h2>Dados</h2>
         <StudentForm action={saveStudent.bind(null, student.id)} values={student} submitLabel="Salvar alterações" />

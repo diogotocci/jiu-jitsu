@@ -2,7 +2,7 @@
 
 import { useActionState } from 'react';
 import type { FormState } from '@/app/professor/actions';
-import { BELTS, MAX_DEGREE } from '@/domain/belts';
+import { RankFields } from '@/components/rank-fields';
 
 export type StudentFormValues = {
   name: string;
@@ -44,37 +44,7 @@ export function StudentForm({
         <input type="email" name="email" defaultValue={values.email} required autoComplete="off" />
         <span className="muted">Para crianças, o do responsável.</span>
       </label>
-      <div className="field-row">
-        <label className="field">
-          Faixa
-          <select name="belt" defaultValue={values.belt}>
-            <optgroup label="Adulto">
-              {BELTS.filter((belt) => belt.group === 'adult').map((belt) => (
-                <option key={belt.id} value={belt.id}>
-                  {belt.label}
-                </option>
-              ))}
-            </optgroup>
-            <optgroup label="Kids">
-              {BELTS.filter((belt) => belt.group === 'kids').map((belt) => (
-                <option key={belt.id} value={belt.id}>
-                  {belt.label}
-                </option>
-              ))}
-            </optgroup>
-          </select>
-        </label>
-        <label className="field">
-          Grau
-          <select name="degree" defaultValue={values.degree}>
-            {Array.from({ length: MAX_DEGREE + 1 }, (_, degree) => (
-              <option key={degree} value={degree}>
-                {degree === 0 ? 'Sem grau' : `${degree}º grau`}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
+      <RankFields belt={values.belt} degree={values.degree} />
       <label className="field">
         No grau atual desde
         <input type="date" name="degreeSince" defaultValue={values.degreeSince} required />

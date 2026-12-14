@@ -6,7 +6,11 @@ export default async function TeacherLayout({ children }: { children: React.Reac
   const member = await requireStaff();
   const links = [{ href: '/professor', label: 'Aulas' }];
   if (member.role === 'teacher') {
-    links.push({ href: '/professor/alunos', label: 'Alunos' }, { href: '/professor/grade', label: 'Grade' });
+    links.push(
+      { href: '/professor/alunos', label: 'Alunos' },
+      { href: '/professor/grade', label: 'Grade' },
+      { href: '/professor/regras', label: 'Regras' },
+    );
   }
 
   return (
