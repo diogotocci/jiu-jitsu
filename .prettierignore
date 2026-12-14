@@ -14,3 +14,6 @@ docs/
 *.md
 .graphifyignore
 .superpowers/
+.next/
+next-env.d.ts
+drizzle/meta/
