@@ -49,14 +49,6 @@ export async function listStudents(db: Database, options: { academyId: string; a
     .orderBy(asc(students.name));
 }
 
-export async function getStudent(db: Database, academyId: string, studentId: string) {
-  const [student] = await db
-    .select()
-    .from(students)
-    .where(and(eq(students.academyId, academyId), eq(students.id, studentId)));
-  return student ?? null;
-}
-
 export async function createStudent(db: Database, academyId: string, input: StudentInput) {
   const [created] = await db
     .insert(students)
