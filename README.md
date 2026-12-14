@@ -1,6 +1,6 @@
 # jiu-jitsu
 
-Webapp da academia do professor Davi Caramalho, com versão do professor e versão do aluno.
+Webapp da academia do professor Davi Caramalho, com versão do professor e versão do aluno. Requisitos em [docs/requisitos.md](docs/requisitos.md).
 
 Instruções para agentes de IA e comandos do projeto: [AGENTS.md](AGENTS.md).
 
