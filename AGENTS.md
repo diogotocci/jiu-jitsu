@@ -31,9 +31,9 @@ As skills ficam em `.agents/skills/<nome>/SKILL.md` (fonte da verdade) e são es
 
 ## 3. Projeto
 - Repositório: `https://github.com/diogotocci/jiu-jitsu` · branch padrão: `main`.
-- Stack: Next.js (App Router, TypeScript) na Vercel; Postgres (Neon pela Vercel) com Drizzle ORM; login Google com Better Auth. Node 22+ e pnpm.
+- Stack: Next.js (App Router, TypeScript) na Vercel; Postgres (Neon pela Vercel) com Drizzle ORM; login com e-mail e senha (Better Auth). Node 22+ e pnpm.
 - Estrutura: `src/domain/` regras puras (datas, faixas, prazos de presença e feedback); `src/server/` acesso ao banco, uma função por operação, sempre filtrando por academia; `src/app/` telas e server actions (toda action checa o perfil com `requireStaff`/`requireTeacher`); `src/db/schema.ts` tabelas; `drizzle/` migrations geradas.
-- Login: só entra quem o professor cadastrou. O e-mail do Google é comparado com `staff.email` e `students.email` (normalizados em minúsculas) no cadastro da conta e a cada requisição.
+- Login: no MVP só professor e monitores entram, com e-mail e senha; não existe cadastro público. Contas e senhas são criadas por `pnpm db:add-staff`, e a cada requisição o e-mail da sessão precisa estar em `staff.email`. O aluno ainda não entra no app (o e-mail dele é obrigatório no cadastro para quando entrar).
 - Comandos:
   - `pnpm install` — instalar dependências;
   - `pnpm dev` — rodar local (precisa de `.env`, ver `.env.example`);
@@ -41,7 +41,7 @@ As skills ficam em `.agents/skills/<nome>/SKILL.md` (fonte da verdade) e são es
   - `pnpm lint` — Prettier + ESLint (regras locais em `eslint-rules/`); `pnpm lint:fix` corrige;
   - `pnpm typecheck` e `pnpm build`;
   - `pnpm db:generate` — gerar migration depois de mudar `src/db/schema.ts`; `pnpm db:migrate` — aplicar no banco do `DATABASE_URL`;
-  - `pnpm db:add-staff <email> "<nome>" [teacher|instructor]` — cadastrar professor ou monitor;
+  - `pnpm db:add-staff <email> "<nome>" [teacher|instructor]` — cadastrar professor ou monitor e definir a senha (pede no terminal ou lê `STAFF_PASSWORD`); rodar de novo troca a senha;
   - `graphify update .` — atualizar o grafo (instalar com `uv tool install graphifyy==0.9.120`); `graphify query "<pergunta>"` para descoberta. Ver `.agents/rules/graphify.md`.
 - Segurança de dependências: o Dependabot abre PR só para correções de vulnerabilidade; o CI (`.github/workflows/ci.yml`) roda lint, typecheck e testes em toda PR.
 - Privacidade: nunca usar dados reais de alunos em testes, fixtures, prints ou logs.

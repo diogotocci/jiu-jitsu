@@ -1,13 +1,14 @@
 import { redirect } from 'next/navigation';
-import { GoogleSignIn } from '@/components/google-sign-in';
+import { SignInForm } from '@/components/sign-in-form';
 import { SignOut } from '@/components/sign-out';
-import { getViewer } from '@/server/session';
+import { auth } from '@/lib/auth';
+import { getStaffMember } from '@/server/session';
+import { headers } from 'next/headers';
 
-export default async function SignInPage({ searchParams }: { searchParams: Promise<{ erro?: string }> }) {
-  const viewer = await getViewer();
-  if (viewer && viewer.kind !== 'unknown') redirect('/');
-  const { erro } = await searchParams;
-  const isUnregistered = erro === 'sem-cadastro' || viewer?.kind === 'unknown';
+export default async function SignInPage() {
+  if (await getStaffMember()) redirect('/professor');
+  // Signed in but no longer on the staff list: offer to sign out instead of the form.
+  const session = await auth.api.getSession({ headers: await headers() });
 
   return (
     <main className="shell signin">
@@ -15,16 +16,17 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
         DC
       </div>
       <h1>Davi Caramalho Jiu-Jitsu</h1>
-      <p className="muted">Suas presenças e o feedback dos treinos.</p>
-      {isUnregistered ? (
-        <div className="notice" role="alert">
-          <p>
-            <strong>Esse e-mail não está cadastrado.</strong> Peça ao professor para cadastrar o e-mail que você usa no Google e tente de
-            novo.
+      <p className="muted">Presença e feedback dos treinos.</p>
+      {session ? (
+        <>
+          <p className="notice" role="alert">
+            Esse acesso foi removido. Fale com o professor.
           </p>
-        </div>
-      ) : null}
-      {viewer?.kind === 'unknown' ? <SignOut className="button ghost" /> : <GoogleSignIn />}
+          <SignOut className="button ghost" />
+        </>
+      ) : (
+        <SignInForm />
+      )}
     </main>
   );
 }

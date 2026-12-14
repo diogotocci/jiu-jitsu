@@ -25,7 +25,7 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
     <>
       <header className="section">
         <h1>{student.name}</h1>
-        {isArchived ? <p className="notice">Aluno inativo. Ele não consegue entrar no app.</p> : null}
+        {isArchived ? <p className="notice">Aluno inativo. Não aparece na lista de presença.</p> : null}
       </header>
       <StudentSummary student={student} attendance={attendance} feedback={feedback} now={now} />
       <section className="section">

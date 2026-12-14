@@ -6,30 +6,26 @@ Instruções para agentes de IA e comandos do projeto: [AGENTS.md](AGENTS.md).
 
 ## O que o MVP faz
 
-- **Professor:** cadastra alunos (com o e-mail que o aluno usa no Google), monta a grade semanal, dá presença em cada aula de hoje até 7 dias atrás, lança aula fora da grade e escreve feedback "Mandou bem" ou "Para melhorar".
+- **Professor:** cadastra alunos, monta a grade semanal, dá presença em cada aula de hoje até 7 dias atrás, lança aula fora da grade e escreve feedback "Mandou bem" ou "Para melhorar". Na ficha do aluno vê a faixa, as presenças no grau atual e no total, e os feedbacks dos últimos 7 dias.
 - **Monitor:** dá presença e escreve feedback; não mexe em alunos nem na grade.
-- **Aluno:** vê a faixa e o grau, as presenças no grau atual e no total, e os feedbacks dos últimos 7 dias, sem saber quem escreveu.
-- **Responsável:** o mesmo e-mail pode estar em vários alunos (filhos); ele escolhe qual ver.
-- O feedback some 7 dias depois de escrito, para todos, e é apagado do banco.
+- O feedback some 7 dias depois de escrito e é apagado do banco.
+- O aluno ainda não entra no app. O e-mail dele é obrigatório no cadastro para quando entrar.
 
-Login: só com Google, e só para e-mails cadastrados pelo professor. Quem não está cadastrado vê o aviso para pedir acesso. Aluno arquivado perde o acesso na hora.
+Login: e-mail e senha, só para professor e monitores. Não há cadastro pelo site: as contas são criadas pelo script abaixo.
 
 ## Colocar no ar (Vercel)
 
 1. **Projeto na Vercel:** importar o repositório `diogotocci/jiu-jitsu` (framework Next.js, detectado sozinho).
 2. **Banco:** na Vercel, Storage > Create Database > Neon (Postgres) e conectar ao projeto. Isso cria `DATABASE_URL`.
-3. **Google:** no Google Cloud Console, APIs e serviços > Credenciais > Criar ID do cliente OAuth (aplicativo da Web).
-   - Origem autorizada: `https://<seu-domínio>`.
-   - URI de redirecionamento: `https://<seu-domínio>/api/auth/callback/google` (e `http://localhost:3000/api/auth/callback/google` para rodar local).
-4. **Variáveis na Vercel** (Settings > Environment Variables): `BETTER_AUTH_SECRET` (gerar com `openssl rand -base64 32`), `BETTER_AUTH_URL` (`https://<seu-domínio>`), `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`.
-5. **Criar as tabelas e o professor**, do seu computador, com o `DATABASE_URL` do Neon no `.env`:
+3. **Variáveis na Vercel** (Settings > Environment Variables): `BETTER_AUTH_SECRET` (gerar com `openssl rand -base64 32`) e `BETTER_AUTH_URL` (`https://<seu-domínio>`).
+4. **Criar as tabelas e o professor**, do seu computador, com o `DATABASE_URL` do Neon no `.env`:
    ```
    pnpm install
    pnpm db:migrate
    pnpm db:add-staff <email-do-davi> "Davi Caramalho" teacher
    ```
-   Monitores: `pnpm db:add-staff <email> "<nome>" instructor`.
-6. Fazer o deploy. Quando uma PR mudar `src/db/schema.ts`, rodar `pnpm db:migrate` de novo antes do deploy.
+   O script pede a senha no terminal. Monitores: `pnpm db:add-staff <email> "<nome>" instructor`. Para trocar uma senha esquecida, rodar o mesmo comando de novo.
+5. Fazer o deploy. Quando uma PR mudar `src/db/schema.ts`, rodar `pnpm db:migrate` de novo antes do deploy.
 
 ## Rodar local
 

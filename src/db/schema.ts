@@ -17,7 +17,7 @@ const academyId = () =>
     .notNull()
     .references(() => academies.id, { onDelete: 'cascade' });
 
-/** Teachers and instructors. Matched to a Google sign-in by e-mail. */
+/** Teachers and instructors: the only people who sign in. Matched to the auth user by e-mail. */
 export const staff = pgTable(
   'staff',
   {
@@ -31,10 +31,7 @@ export const staff = pgTable(
   (table) => [uniqueIndex('staff_email_unique').on(table.email)],
 );
 
-/**
- * A student registered by the teacher. `email` is the sign-in e-mail: the student's own, or a guardian's for
- * kids, so one e-mail may reach several students.
- */
+/** A student registered by the teacher. Students do not sign in yet; `email` is required so they can later. */
 export const students = pgTable(
   'students',
   {
