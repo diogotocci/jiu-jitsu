@@ -52,7 +52,7 @@ export const students = pgTable(
     archivedAt: timestamp('archived_at', { withTimezone: true }),
     createdAt: createdAt(),
   },
-  (table) => [index('students_academy_idx').on(table.academyId)],
+  (table) => [index('students_email_idx').on(table.email), index('students_academy_idx').on(table.academyId)],
 );
 
 /** Recurring weekly class in the schedule. */
