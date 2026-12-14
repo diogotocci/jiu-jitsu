@@ -2,11 +2,11 @@
 // - error: real bugs and unsafe patterns that must never ship;
 // - warn: size budgets that push refactoring without blocking.
 // Formatting belongs to Prettier (see .prettierrc.json); no style rules here.
-// App source rules (TypeScript, framework plugins, architecture boundaries) are added when the stack is chosen.
 import { createRequire } from 'node:module';
 import js from '@eslint/js';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
+import tseslint from 'typescript-eslint';
 
 const require = createRequire(import.meta.url);
 const local = { rules: { 'max-file-lines': require('./eslint-rules/max-file-lines.cjs') } };
@@ -22,6 +22,8 @@ export default defineConfig([
     '.claude/**', // mirror of .agents/skills for Claude Code
     'graphify-out/**', // generated knowledge graph
     'scratch/**',
+    '.next/**',
+    'next-env.d.ts',
   ]),
 
   js.configs.recommended,
@@ -36,6 +38,18 @@ export default defineConfig([
       eqeqeq: ['error', 'always', { null: 'ignore' }],
       'no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_', caughtErrors: 'none' }],
       'local/max-file-lines': ['warn', { max: 350 }],
+    },
+  },
+
+  // App source: TypeScript and React (Next.js).
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [tseslint.configs.recommended],
+    languageOptions: { globals: { ...globals.browser, ...globals.node } },
+    rules: {
+      'no-unused-vars': 'off',
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_', caughtErrors: 'none' }],
+      '@typescript-eslint/no-explicit-any': 'error',
     },
   },
 

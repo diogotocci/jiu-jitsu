@@ -26,5 +26,7 @@ jobs:
         run: npx --yes pnpm@10.28.0 install --frozen-lockfile
       - name: Lint
         run: npx --yes pnpm@10.28.0 lint
+      - name: Typecheck
+        run: npx --yes pnpm@10.28.0 typecheck
       - name: Unit tests
         run: npx --yes pnpm@10.28.0 test
