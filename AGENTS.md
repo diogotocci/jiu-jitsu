@@ -33,7 +33,7 @@ As skills ficam em `.agents/skills/<nome>/SKILL.md` (fonte da verdade) e são es
 - Repositório: `https://github.com/diogotocci/jiu-jitsu` · branch padrão: `main`.
 - Stack: Next.js (App Router, TypeScript) na Vercel; Postgres (Neon pela Vercel) com Drizzle ORM; login com e-mail e senha (Better Auth). Node 22+ e pnpm.
 - Estrutura: `src/domain/` regras puras (datas, faixas, prazos de presença e feedback); `src/server/` acesso ao banco, uma função por operação, sempre filtrando por academia; `src/app/` telas e server actions (toda action checa o perfil com `requireStaff`/`requireTeacher`); `src/db/schema.ts` tabelas; `drizzle/` migrations geradas.
-- Login: no MVP só professor e monitores entram, com e-mail e senha; não existe cadastro público. Contas e senhas são criadas por `pnpm db:add-staff`, e a cada requisição o e-mail da sessão precisa estar em `staff.email`. O aluno ainda não entra no app (o e-mail dele é obrigatório no cadastro para quando entrar).
+- Login: no MVP só professor e monitores entram, com e-mail e senha; não existe cadastro público. O primeiro professor é criado por `pnpm db:add-staff`; os demais na tela Equipe (`src/server/staff.ts`, que usa o contexto do Better Auth para criar a conta e a senha). Cada um troca a senha em Minha conta. A cada requisição o e-mail da sessão precisa estar em `staff.email`. O aluno ainda não entra no app (o e-mail dele é obrigatório no cadastro para quando entrar).
 - Comandos:
   - `pnpm install` — instalar dependências;
   - `pnpm dev` — rodar local (precisa de `.env`, ver `.env.example`);

@@ -17,7 +17,7 @@ const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Data inválida');
 export const studentInput = z.object({
   name: z.string().trim().min(2, 'Informe o nome').max(120),
   nickname: optionalText,
-  email: z.email('E-mail inválido').transform(normalizeEmail),
+  email: z.string().trim().pipe(z.email('E-mail inválido')).transform(normalizeEmail),
   birthDate: z.union([isoDate, z.literal('').transform(() => null)]),
   phone: optionalText,
   emergencyContact: optionalText,

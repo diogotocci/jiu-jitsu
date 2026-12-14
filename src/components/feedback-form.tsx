@@ -1,7 +1,5 @@
-'use client';
-
-import { useActionState, useEffect, useRef } from 'react';
 import type { FormState } from '@/app/professor/actions';
+import { ActionForm } from '@/components/action-form';
 import { FEEDBACK_KIND_LABELS, FEEDBACK_KINDS } from '@/domain/feedback';
 
 export function FeedbackForm({
@@ -11,15 +9,8 @@ export function FeedbackForm({
   action: (state: FormState, formData: FormData) => Promise<FormState>;
   students: { id: string; name: string }[];
 }) {
-  const [state, formAction, isPending] = useActionState(action, {});
-  const formRef = useRef<HTMLFormElement>(null);
-
-  useEffect(() => {
-    if (state.ok) formRef.current?.reset();
-  }, [state]);
-
   return (
-    <form ref={formRef} action={formAction} className="form">
+    <ActionForm action={action} submitLabel="Enviar feedback" savedMessage="Feedback enviado." resetOnSuccess>
       <label className="field">
         Aluno
         <select name="studentId" required defaultValue="">
@@ -45,12 +36,8 @@ export function FeedbackForm({
       <label className="field">
         Feedback
         <textarea name="body" rows={3} maxLength={1000} required />
+        <span className="muted">O aluno não vê quem escreveu. O feedback some 7 dias depois.</span>
       </label>
-      {state.error ? <p className="error">{state.error}</p> : null}
-      <button className="button" disabled={isPending}>
-        {isPending ? 'Enviando...' : 'Enviar feedback'}
-      </button>
-      <p className="muted">O aluno não vê quem escreveu. O feedback some 7 dias depois.</p>
-    </form>
+    </ActionForm>
   );
 }
