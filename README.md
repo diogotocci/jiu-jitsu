@@ -13,7 +13,7 @@ Instruções para agentes de IA e comandos do projeto: [AGENTS.md](AGENTS.md).
 - O feedback some 7 dias depois de escrito e é apagado do banco.
 - O aluno ainda não entra no app. O e-mail dele é obrigatório no cadastro para quando entrar.
 
-Login: e-mail e senha, só para professor e monitores. Não há cadastro pelo site: as contas são criadas pelo script abaixo.
+Login: e-mail e senha, só para professor e monitores. Não há cadastro pelo site: o primeiro professor é criado pelo script abaixo, e depois o professor cadastra monitores e outros professores na tela Equipe, com uma senha inicial. Cada um troca a própria senha em Minha conta; se alguém esquecer, o professor define uma nova na Equipe.
 
 ## Colocar no ar (Vercel)
 
