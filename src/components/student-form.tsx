@@ -40,9 +40,9 @@ export function StudentForm({
         <input name="nickname" defaultValue={values.nickname ?? ''} autoComplete="off" />
       </label>
       <label className="field">
-        E-mail para entrar no app
+        E-mail
         <input type="email" name="email" defaultValue={values.email} required autoComplete="off" />
-        <span className="muted">O e-mail do Google do aluno. Para crianças, o do responsável.</span>
+        <span className="muted">Para crianças, o do responsável.</span>
       </label>
       <div className="field-row">
         <label className="field">

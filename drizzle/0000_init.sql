@@ -134,7 +134,6 @@ CREATE UNIQUE INDEX "class_sessions_slot_date_unique" ON "class_sessions" USING 
 CREATE INDEX "class_sessions_academy_date_idx" ON "class_sessions" USING btree ("academy_id","date");--> statement-breakpoint
 CREATE INDEX "feedbacks_student_created_idx" ON "feedbacks" USING btree ("student_id","created_at");--> statement-breakpoint
 CREATE UNIQUE INDEX "staff_email_unique" ON "staff" USING btree ("email");--> statement-breakpoint
-CREATE INDEX "students_email_idx" ON "students" USING btree ("email");--> statement-breakpoint
 CREATE INDEX "students_academy_idx" ON "students" USING btree ("academy_id");--> statement-breakpoint
 CREATE INDEX "account_user_idx" ON "account" USING btree ("user_id");--> statement-breakpoint
 CREATE INDEX "session_user_idx" ON "session" USING btree ("user_id");

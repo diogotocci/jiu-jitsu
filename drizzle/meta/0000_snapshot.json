@@ -1,5 +1,5 @@
 {
-  "id": "775041ca-e9bf-4e9c-bdf7-2044a0b4186f",
+  "id": "d06e33dd-3d66-4a65-8b3d-49620d7bca0d",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -631,21 +631,6 @@
         }
       },
       "indexes": {
-        "students_email_idx": {
-          "name": "students_email_idx",
-          "columns": [
-            {
-              "expression": "email",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
         "students_academy_idx": {
           "name": "students_academy_idx",
           "columns": [

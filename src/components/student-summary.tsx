@@ -6,7 +6,7 @@ import { describeExpiry, type FeedbackKind } from '@/domain/feedback';
 
 type Feedback = { id: string; kind: FeedbackKind; body: string; createdAt: Date; classDate: string; classTitle: string };
 
-/** What a student sees about themselves; the teacher sees the same block on the student's page. */
+/** Rank, attendance and active feedback of a student, shown on the student page. */
 export function StudentSummary({
   student,
   attendance,
