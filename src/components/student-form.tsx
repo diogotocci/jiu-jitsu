@@ -1,7 +1,5 @@
-'use client';
-
-import { useActionState } from 'react';
 import type { FormState } from '@/app/professor/actions';
+import { ActionForm } from '@/components/action-form';
 import { RankFields } from '@/components/rank-fields';
 
 export type StudentFormValues = {
@@ -27,10 +25,8 @@ export function StudentForm({
   values: StudentFormValues;
   submitLabel: string;
 }) {
-  const [state, formAction, isPending] = useActionState(action, {});
-
   return (
-    <form action={formAction} className="form">
+    <ActionForm action={action} submitLabel={submitLabel}>
       <label className="field">
         Nome
         <input name="name" defaultValue={values.name} required autoComplete="off" />
@@ -72,10 +68,6 @@ export function StudentForm({
         Saúde e lesões
         <textarea name="healthNotes" rows={3} defaultValue={values.healthNotes ?? ''} />
       </label>
-      {state.error ? <p className="error">{state.error}</p> : null}
-      <button className="button" disabled={isPending}>
-        {isPending ? 'Salvando...' : submitLabel}
-      </button>
-    </form>
+    </ActionForm>
   );
 }

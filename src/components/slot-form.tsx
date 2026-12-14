@@ -1,15 +1,10 @@
-'use client';
-
-import { useActionState } from 'react';
-import type { FormState } from '@/app/professor/actions';
+import { ActionForm } from '@/components/action-form';
 import { addSlot } from '@/app/professor/grade/actions';
 import { WEEKDAY_NAMES } from '@/domain/dates';
 
 export function SlotForm() {
-  const [state, action, isPending] = useActionState<FormState, FormData>(addSlot, {});
-
   return (
-    <form action={action} className="form">
+    <ActionForm action={addSlot} submitLabel="Adicionar à grade" savedMessage="Aula adicionada." resetOnSuccess>
       <div className="field-row">
         <label className="field">
           Dia
@@ -30,10 +25,6 @@ export function SlotForm() {
         Aula
         <input name="title" placeholder="Gi adulto, Kids, No-gi..." required />
       </label>
-      {state.error ? <p className="error">{state.error}</p> : null}
-      <button className="button" disabled={isPending}>
-        Adicionar à grade
-      </button>
-    </form>
+    </ActionForm>
   );
 }
