@@ -35,3 +35,19 @@ export function describeRank(belt: string, degree: number): string {
   const name = `Faixa ${beltLabel(belt).toLowerCase()}`;
   return degree > 0 ? `${name}, ${degree}º grau` : name;
 }
+
+// Rank order: white, then the kids belts, then the adult colored belts. A kid moves from any kids belt to blue.
+const RANK_ORDER: string[] = [
+  'white',
+  ...BELTS.filter((belt) => belt.group === 'kids').map((belt) => belt.id),
+  ...BELTS.filter((belt) => belt.group === 'adult' && belt.id !== 'white').map((belt) => belt.id),
+];
+
+type Rank = { belt: string; degree: number };
+
+const rankValue = (rank: Rank) => RANK_ORDER.indexOf(rank.belt) * (MAX_DEGREE + 1) + rank.degree;
+
+/** There is no demotion of degree or belt (requirements 9.12). */
+export function isPromotion(from: Rank, to: Rank): boolean {
+  return rankValue(to) > rankValue(from);
+}
