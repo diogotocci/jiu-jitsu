@@ -28,6 +28,12 @@
   min-width: 0;
 }
 
+/* No rubber-band bounce: short screens stay still, like a native app. */
+html,
+body {
+  overscroll-behavior: none;
+}
+
 body {
   margin: 0;
   background: var(--bg);
@@ -86,6 +92,9 @@ p {
 }
 
 .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   background: var(--acc);
   color: #fff;
   padding: 14px 18px;
@@ -423,6 +432,15 @@ p {
 
 .feedback-improve .feedback-kind {
   color: var(--warn);
+}
+
+.feedback-reply {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+
+.feedback .field textarea {
+  background: var(--bg);
 }
 
 .belt {
