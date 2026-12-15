@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/next';
 import type { Metadata, Viewport } from 'next';
 import { cookies } from 'next/headers';
 import { Barlow, Barlow_Condensed } from 'next/font/google';
@@ -20,7 +21,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const theme = parseTheme((await cookies()).get(THEME_COOKIE)?.value);
   return (
     <html lang="pt-BR" className={`${body.variable} ${condensed.variable}`} data-theme={theme === 'auto' ? undefined : theme}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
