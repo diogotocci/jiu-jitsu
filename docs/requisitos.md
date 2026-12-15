@@ -36,8 +36,8 @@ Cada item traz a fase proposta: **V1**, **V2** ou **Futuro**. A justificativa da
 | Aluno adulto | Ver os próprios dados, responder feedback, editar dados pessoais. | V1 |
 | Responsável | Usa o app no lugar da criança; um login pode ter vários filhos. | V1 |
 
-- Login por e-mail e senha [3.5]. Sem cadastro público: quem entra é cadastrado pelo professor.
-- MVP (decisão do Diogo em 14/12/2026): só professor e monitores entram no app; o aluno ainda não tem login nem tela própria. O professor cadastra o aluno com e-mail obrigatório (para crianças, o do responsável), que será usado quando o aluno passar a entrar. Isso substitui o "aluno se cadastra e o professor aprova" [3.4]. Login com Google fica para depois.
+- Login com Google (decisão do Diogo em 15/12/2026; antes era e-mail e senha [3.5]). Sem cadastro público: quem entra é cadastrado pelo professor.
+- O professor cadastra o aluno com e-mail obrigatório (para crianças, o do responsável), e o aluno entra com o Google desse e-mail. Quem entra com e-mail não cadastrado vê "Conta não encontrada. Fale com o professor". Isso substitui o "aluno se cadastra e o professor aprova" [3.4]. Professor e monitores também entram com o Google; as contas criadas antes com senha são ligadas pelo e-mail no primeiro acesso (decisão do Diogo em 15/12/2026).
 - Um aluno que também é monitor usa outro perfil (outra conta) para a função de monitor [3.3].
 - Só alunos do professor entram no app; não há visitantes [3.9].
 
