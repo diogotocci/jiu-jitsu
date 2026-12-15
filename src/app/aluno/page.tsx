@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { Topbar } from '@/components/topbar';
+import { replyFeedback } from './actions';
 import { RankSummary, WeekFeedback } from '@/components/student-summary';
 import { dateInTimeZone } from '@/domain/dates';
 import { getDb } from '@/db/client';
@@ -47,7 +48,7 @@ export default async function StudentHomePage({ searchParams }: { searchParams: 
         ) : null}
         <RankSummary student={student} progress={progress} attendance={attendance} />
         {progress?.isReady ? <p className="notice">Você está apto para a avaliação. O professor vai marcar a avaliação com você.</p> : null}
-        <WeekFeedback feedback={feedback} now={now} />
+        <WeekFeedback feedback={feedback} now={now} replyAction={replyFeedback} />
         {fixedComments.map(([title, text]) => (
           <section key={title} className="section">
             <h2>{title}</h2>

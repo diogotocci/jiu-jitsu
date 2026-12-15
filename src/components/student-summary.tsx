@@ -1,3 +1,5 @@
+import type { FormState } from '@/app/professor/actions';
+import { ActionForm } from '@/components/action-form';
 import { Belt } from '@/components/belt';
 import { FeedbackItem } from '@/components/feedback-item';
 import { ProgressBar } from '@/components/progress-bar';
@@ -5,7 +7,16 @@ import { describeRank } from '@/domain/belts';
 import { formatShortDate } from '@/domain/dates';
 import { describeExpiry, type FeedbackKind } from '@/domain/feedback';
 
-type Feedback = { id: string; kind: FeedbackKind; body: string; createdAt: Date; classDate: string; classTitle: string };
+type Feedback = {
+  id: string;
+  kind: FeedbackKind;
+  body: string;
+  reply: string | null;
+  createdAt: Date;
+  classDate: string;
+  classTitle: string;
+};
+type ReplyAction = (feedbackId: string, state: FormState, formData: FormData) => Promise<FormState>;
 
 /** Rank, progress toward the next degree and attendance of a student. */
 export function RankSummary({
@@ -36,7 +47,8 @@ export function RankSummary({
   );
 }
 
-export function WeekFeedback({ feedback, now }: { feedback: Feedback[]; now: Date }) {
+/** With `replyAction` (student view) each feedback gets a reply box; otherwise the student's reply is shown. */
+export function WeekFeedback({ feedback, now, replyAction }: { feedback: Feedback[]; now: Date; replyAction?: ReplyAction }) {
   return (
     <section className="section">
       <h2>Feedback da semana</h2>
@@ -49,7 +61,20 @@ export function WeekFeedback({ feedback, now }: { feedback: Feedback[]; now: Dat
             kind={item.kind}
             body={item.body}
             meta={`${describeExpiry(item.createdAt, now)} Aula: ${item.classTitle}, ${formatShortDate(item.classDate)}`}
-          />
+          >
+            {replyAction ? (
+              <ActionForm action={replyAction.bind(null, item.id)} submitLabel="Responder" savedMessage="Resposta enviada.">
+                <label className="field">
+                  Sua resposta
+                  <textarea name="reply" rows={2} maxLength={500} defaultValue={item.reply ?? ''} />
+                </label>
+              </ActionForm>
+            ) : item.reply ? (
+              <p className="feedback-reply">
+                <strong>Resposta do aluno:</strong> {item.reply}
+              </p>
+            ) : null}
+          </FeedbackItem>
         ))
       )}
     </section>

@@ -11,7 +11,7 @@ Instruções para agentes de IA e comandos do projeto: [AGENTS.md](AGENTS.md).
 - **Comentários fixos:** pontos a melhorar, pontos positivos, sugestões de estudo e notas internas na ficha do aluno.
 - **Monitor:** dá presença e escreve feedback; não mexe em alunos nem na grade.
 - O feedback some 7 dias depois de escrito e é apagado do banco.
-- **Aluno:** entra com o Google e vê a faixa, a barra de progresso, as presenças no grau atual, os feedbacks dos últimos 7 dias e os comentários fixos (sem as notas internas). O responsável que usa o mesmo e-mail para vários filhos escolhe o filho no topo.
+- **Aluno:** entra com o Google e vê a faixa, a barra de progresso, as presenças no grau atual, os feedbacks dos últimos 7 dias, que pode responder (a resposta aparece para o professor e some junto com o feedback), e os comentários fixos (sem as notas internas). O responsável que usa o mesmo e-mail para vários filhos escolhe o filho no topo.
 
 Login: só com o Google, para todos. Não há cadastro pelo site: entra quem tem o e-mail cadastrado pelo professor, como aluno (ficha do aluno) ou como equipe (tela Equipe). Quem entra com outro e-mail vê "Conta não encontrada. Fale com o professor". Contas antigas de e-mail e senha são ligadas sozinhas ao Google no primeiro acesso com o mesmo e-mail, sem perder nada.
 

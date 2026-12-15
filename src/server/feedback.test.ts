@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { academies, classSessions, feedbacks } from '../db/schema';
-import { addFeedback, listSessionFeedback, listStudentFeedback, purgeExpiredFeedback } from './feedback';
+import { addFeedback, listSessionFeedback, listStudentFeedback, purgeExpiredFeedback, replyToFeedback } from './feedback';
 import { createTestDb, insertStudent } from './test-db';
 
 async function setup() {
@@ -47,5 +47,51 @@ describe('feedback', () => {
     });
     expect(added).toBe(false);
     expect(await listSessionFeedback(db, session.id, new Date())).toHaveLength(0);
+  });
+
+  it('lets a student reply to their own active feedback, edit and clear it', async () => {
+    const { db, student, session } = await setup();
+    const now = new Date('2026-12-15T12:00:00Z');
+    const [item] = await db
+      .insert(feedbacks)
+      .values({
+        sessionId: session.id,
+        studentId: student.id,
+        kind: 'improve',
+        body: 'Postura',
+        createdAt: new Date('2026-12-14T12:00:00Z'),
+      })
+      .returning();
+    const reply = (text: string, studentIds = [student.id]) => replyToFeedback(db, { studentIds, feedbackId: item.id, reply: text, now });
+
+    expect(await reply('  Vou treinar isso  ')).toBe(true);
+    expect((await listStudentFeedback(db, student.id, now))[0]).toMatchObject({ reply: 'Vou treinar isso', repliedAt: now });
+    expect((await listSessionFeedback(db, session.id, now))[0].reply).toBe('Vou treinar isso');
+
+    expect(await reply('')).toBe(true);
+    expect((await listStudentFeedback(db, student.id, now))[0]).toMatchObject({ reply: null, repliedAt: null });
+  });
+
+  it('refuses replies to feedback of another student or already expired', async () => {
+    const { db, academyId, student, session } = await setup();
+    const other = await insertStudent(db, academyId, { email: 'outro@example.com' });
+    const [old] = await db
+      .insert(feedbacks)
+      .values({
+        sessionId: session.id,
+        studentId: student.id,
+        kind: 'improve',
+        body: 'Antiga',
+        createdAt: new Date('2026-12-01T12:00:00Z'),
+      })
+      .returning();
+    const [fresh] = await db
+      .insert(feedbacks)
+      .values({ sessionId: session.id, studentId: student.id, kind: 'positive', body: 'Nova', createdAt: new Date('2026-12-14T12:00:00Z') })
+      .returning();
+    const now = new Date('2026-12-15T12:00:00Z');
+    expect(await replyToFeedback(db, { studentIds: [student.id], feedbackId: old.id, reply: 'Oi', now })).toBe(false);
+    expect(await replyToFeedback(db, { studentIds: [other.id], feedbackId: fresh.id, reply: 'Oi', now })).toBe(false);
+    expect((await listStudentFeedback(db, student.id, now))[0].reply).toBeNull();
   });
 });
