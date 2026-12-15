@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from 'next';
+import { cookies } from 'next/headers';
 import { Barlow, Barlow_Condensed } from 'next/font/google';
+import { parseTheme, THEME_COOKIE } from '@/domain/theme';
 import './globals.css';
 
 const body = Barlow({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-body' });
@@ -14,9 +16,10 @@ export const viewport: Viewport = {
   themeColor: '#8a1820',
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const theme = parseTheme((await cookies()).get(THEME_COOKIE)?.value);
   return (
-    <html lang="pt-BR" className={`${body.variable} ${condensed.variable}`}>
+    <html lang="pt-BR" className={`${body.variable} ${condensed.variable}`} data-theme={theme === 'auto' ? undefined : theme}>
       <body>{children}</body>
     </html>
   );
