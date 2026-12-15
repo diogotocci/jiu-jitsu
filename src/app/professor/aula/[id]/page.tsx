@@ -77,6 +77,11 @@ export default async function ClassSessionPage({ params }: { params: Promise<{ i
                 body={item.body}
                 meta={`${item.studentName}. ${describeExpiry(item.createdAt, now)}`}
               >
+                {item.reply ? (
+                  <p className="feedback-reply">
+                    <strong>Resposta do aluno:</strong> {item.reply}
+                  </p>
+                ) : null}
                 <form action={removeFeedback.bind(null, session.id)}>
                   <input type="hidden" name="feedbackId" value={item.id} />
                   <button className="link-button">Apagar</button>

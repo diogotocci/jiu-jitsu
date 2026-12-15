@@ -125,6 +125,9 @@ export const feedbacks = pgTable(
     authorId: uuid('author_id').references(() => staff.id, { onDelete: 'set null' }),
     kind: text('kind', { enum: ['positive', 'improve'] }).notNull(),
     body: text('body').notNull(),
+    // The student's answer (requirements 7.9). One per feedback, editable, and deleted with it.
+    reply: text('reply'),
+    repliedAt: timestamp('replied_at', { withTimezone: true }),
     createdAt: createdAt(),
   },
   (table) => [index('feedbacks_student_created_idx').on(table.studentId, table.createdAt)],
