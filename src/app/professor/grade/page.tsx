@@ -2,11 +2,11 @@ import { SlotForm } from '@/components/slot-form';
 import { WEEKDAY_NAMES } from '@/domain/dates';
 import { getDb } from '@/db/client';
 import { listSlots } from '@/server/schedule';
-import { requireTeacher } from '@/server/session';
+import { requireStaff } from '@/server/session';
 import { removeSlot } from './actions';
 
 export default async function SchedulePage() {
-  const member = await requireTeacher();
+  const member = await requireStaff();
   const slots = await listSlots(getDb(), member.academyId);
 
   return (

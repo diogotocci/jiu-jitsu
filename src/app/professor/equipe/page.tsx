@@ -1,12 +1,12 @@
 import { ActionForm } from '@/components/action-form';
 import { getDb } from '@/db/client';
 import { ROLE_LABELS } from '@/domain/roles';
-import { requireTeacher } from '@/server/session';
+import { requireStaff } from '@/server/session';
 import { listStaff } from '@/server/staff';
 import { addMember, removeMember } from './actions';
 
 export default async function TeamPage() {
-  const member = await requireTeacher();
+  const member = await requireStaff();
   const team = await listStaff(getDb(), member.academyId);
 
   return (
@@ -14,8 +14,8 @@ export default async function TeamPage() {
       <section className="section">
         <h1>Equipe</h1>
         <p className="muted">
-          Monitores dão presença e escrevem feedback. Professores e admins também cadastram alunos, graduam e mudam a grade e as regras.
-          Cada um entra com o Google do e-mail cadastrado.
+          Todos da equipe podem fazer tudo no app. A única diferença: só professores e admins editam os dados de saúde dos alunos. Cada um
+          entra com o Google do e-mail cadastrado.
         </p>
         <ul className="list">
           {team.map((person) => (

@@ -1,7 +1,7 @@
 import { ActionForm } from '@/components/action-form';
 import { getDb } from '@/db/client';
 import { getProgressRules } from '@/server/progress';
-import { requireTeacher } from '@/server/session';
+import { requireStaff } from '@/server/session';
 import { saveRules } from './actions';
 
 const ADULT_BELTS = [
@@ -12,7 +12,7 @@ const ADULT_BELTS = [
 ] as const;
 
 export default async function RulesPage() {
-  const member = await requireTeacher();
+  const member = await requireStaff();
   const rules = await getProgressRules(getDb(), member.academyId);
 
   return (

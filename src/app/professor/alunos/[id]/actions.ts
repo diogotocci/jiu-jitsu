@@ -4,7 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { dateInTimeZone } from '@/domain/dates';
 import { getDb } from '@/db/client';
 import { adjustProgress, fixedCommentsInput, promoteStudent, promotionInput, saveFixedComments } from '@/server/progress';
-import { requireTeacher } from '@/server/session';
+import { requireStaff } from '@/server/session';
 import { z } from 'zod';
 import type { FormState } from '../../actions';
 
@@ -17,7 +17,7 @@ function done(studentId: string): FormState {
 }
 
 export async function saveComments(studentId: string, _state: FormState, formData: FormData): Promise<FormState> {
-  const member = await requireTeacher();
+  const member = await requireStaff();
   const parsed = fixedCommentsInput.safeParse({
     improvementNotes: text(formData, 'improvementNotes'),
     strengthNotes: text(formData, 'strengthNotes'),
@@ -32,7 +32,7 @@ export async function saveComments(studentId: string, _state: FormState, formDat
 const adjustmentInput = z.coerce.number().int('Use um número inteiro de aulas').min(-500).max(500);
 
 export async function saveProgressAdjustment(studentId: string, _state: FormState, formData: FormData): Promise<FormState> {
-  const member = await requireTeacher();
+  const member = await requireStaff();
   const adjustment = adjustmentInput.safeParse(text(formData, 'adjustment') || '0');
   if (!adjustment.success) return { error: adjustment.error.issues[0].message };
   await adjustProgress(getDb(), {
@@ -46,7 +46,7 @@ export async function saveProgressAdjustment(studentId: string, _state: FormStat
 }
 
 export async function promote(studentId: string, _state: FormState, formData: FormData): Promise<FormState> {
-  const member = await requireTeacher();
+  const member = await requireStaff();
   const parsed = promotionInput.safeParse({ belt: text(formData, 'belt'), degree: text(formData, 'degree') });
   if (!parsed.success) return { error: parsed.error.issues[0].message };
   const promoted = await promoteStudent(getDb(), {

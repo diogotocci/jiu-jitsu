@@ -1,4 +1,3 @@
-import { canManage } from '@/domain/roles';
 import Link from 'next/link';
 import { ExtraClassForm } from '@/components/extra-class-form';
 import { recordableDates } from '@/domain/attendance';
@@ -36,13 +35,7 @@ export default async function ClassesPage({ searchParams }: { searchParams: Prom
       <section className="section" aria-label="Aulas">
         {classes.length === 0 ? (
           <p className="muted">
-            Nenhuma aula na grade para esse dia.
-            {canManage(member.role) ? (
-              <>
-                {' '}
-                Monte a grade em <Link href="/professor/grade">Grade</Link>.
-              </>
-            ) : null}
+            Nenhuma aula na grade para esse dia. Monte a grade em <Link href="/professor/grade">Grade</Link>.
           </p>
         ) : (
           <ul className="list">

@@ -1,16 +1,18 @@
 import { StudentForm } from '@/components/student-form';
+import { canEditHealth } from '@/domain/roles';
 import { dateInTimeZone } from '@/domain/dates';
-import { requireTeacher } from '@/server/session';
+import { requireStaff } from '@/server/session';
 import { saveStudent } from '../actions';
 
 export default async function NewStudentPage() {
-  await requireTeacher();
+  const member = await requireStaff();
   return (
     <section className="section">
       <h1>Novo aluno</h1>
       <StudentForm
         action={saveStudent.bind(null, null)}
         submitLabel="Cadastrar aluno"
+        canEditHealth={canEditHealth(member.role)}
         values={{
           name: '',
           nickname: null,

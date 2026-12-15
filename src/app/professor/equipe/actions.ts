@@ -2,12 +2,12 @@
 
 import { revalidatePath } from 'next/cache';
 import { getDb } from '@/db/client';
-import { requireTeacher } from '@/server/session';
+import { requireStaff } from '@/server/session';
 import { addStaffMember, removeStaffMember, staffInput } from '@/server/staff';
 import type { FormState } from '../actions';
 
 export async function addMember(_state: FormState, formData: FormData): Promise<FormState> {
-  const member = await requireTeacher();
+  const member = await requireStaff();
   const parsed = staffInput.safeParse({ name: formData.get('name'), email: formData.get('email'), role: formData.get('role') });
   if (!parsed.success) return { error: parsed.error.issues[0].message };
   const result = await addStaffMember(getDb(), { academyId: member.academyId, input: parsed.data });
@@ -17,7 +17,7 @@ export async function addMember(_state: FormState, formData: FormData): Promise<
 }
 
 export async function removeMember(staffId: string) {
-  const member = await requireTeacher();
+  const member = await requireStaff();
   // The teacher cannot remove themselves and lock everyone out of the team screen.
   if (staffId === member.id) throw new Error('Staff members cannot remove themselves');
   await removeStaffMember(getDb(), { academyId: member.academyId, staffId });

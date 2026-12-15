@@ -32,7 +32,7 @@ As skills ficam em `.agents/skills/<nome>/SKILL.md` (fonte da verdade) e são es
 ## 3. Projeto
 - Repositório: `https://github.com/diogotocci/jiu-jitsu` · branch padrão: `main`.
 - Stack: Next.js (App Router, TypeScript) na Vercel; Postgres (Neon pela Vercel) com Drizzle ORM; login com Google (Better Auth). Node 22+ e pnpm.
-- Estrutura: `src/domain/` regras puras (datas, faixas, prazos de presença e feedback); `src/server/` acesso ao banco, uma função por operação, sempre filtrando por academia; `src/app/` telas e server actions (toda action checa o perfil com `requireStaff`/`requireTeacher`); `src/db/schema.ts` tabelas; `drizzle/` migrations geradas.
+- Estrutura: `src/domain/` regras puras (datas, faixas, prazos de presença e feedback); `src/server/` acesso ao banco, uma função por operação, sempre filtrando por academia; `src/app/` telas e server actions (toda action checa o perfil com `requireStaff`; toda a equipe tem os mesmos poderes, menos dados de saúde, que só professor e admin editam: `canEditHealth`); `src/db/schema.ts` tabelas; `drizzle/` migrations geradas.
 - Login: só com Google, para equipe e alunos; não existe cadastro público. O hook `databaseHooks.user.create.before` (`src/lib/create-auth.ts`) só cria conta para e-mails em `staff.email` ou em `students.email` de aluno ativo; os demais caem em "Conta não encontrada". Contas antigas com o mesmo e-mail são ligadas ao Google (`accountLinking`). A cada requisição `getViewer` (`src/server/session.ts`) resolve o e-mail da sessão: equipe primeiro, depois aluno (um responsável pode ter vários filhos). O primeiro professor é criado por `pnpm db:add-staff`; os demais na tela Equipe. Aluno vê só `/aluno`, sem notas internas.
 - Comandos:
   - `pnpm install` — instalar dependências;

@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { StudentForm } from '@/components/student-form';
+import { canEditHealth } from '@/domain/roles';
 import { FixedCommentsForm, PromotionForm, ProgressAdjustmentForm } from '@/components/student-progress-forms';
 import { RankSummary, WeekFeedback } from '@/components/student-summary';
 import { dateInTimeZone } from '@/domain/dates';
@@ -7,12 +8,12 @@ import { getDb } from '@/db/client';
 import { countAttendance } from '@/server/attendance';
 import { listStudentFeedback, purgeExpiredFeedback } from '@/server/feedback';
 import { listPromotions, listStudentProgress } from '@/server/progress';
-import { requireTeacher } from '@/server/session';
+import { requireStaff } from '@/server/session';
 import { isUuid } from '@/server/viewer';
 import { saveStudent, toggleArchived } from '../actions';
 
 export default async function StudentPage({ params }: { params: Promise<{ id: string }> }) {
-  const member = await requireTeacher();
+  const member = await requireStaff();
   const db = getDb();
   const { id } = await params;
   const now = new Date();
@@ -41,7 +42,12 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
       <PromotionForm student={student} history={history} />
       <section className="section">
         <h2>Dados</h2>
-        <StudentForm action={saveStudent.bind(null, student.id)} values={student} submitLabel="Salvar alterações" />
+        <StudentForm
+          action={saveStudent.bind(null, student.id)}
+          values={student}
+          submitLabel="Salvar alterações"
+          canEditHealth={canEditHealth(member.role)}
+        />
       </section>
       <form action={toggleArchived.bind(null, student.id, !isArchived)}>
         <button className="button ghost">{isArchived ? 'Reativar aluno' : 'Arquivar aluno'}</button>
