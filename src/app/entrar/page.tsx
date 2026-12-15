@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { redirect } from 'next/navigation';
 import { SignInForm } from '@/components/sign-in-form';
 import { SignOut } from '@/components/sign-out';
@@ -12,9 +13,7 @@ export default async function SignInPage() {
 
   return (
     <main className="shell signin">
-      <div className="signin-seal" aria-hidden="true">
-        DC
-      </div>
+      <Image className="signin-logo" src="/logo.png" width={176} height={176} alt="Davi Caramalho Jiu-Jitsu Brasileiro" priority />
       <h1>Davi Caramalho Jiu-Jitsu</h1>
       <p className="muted">Presença e feedback dos treinos.</p>
       {session ? (
