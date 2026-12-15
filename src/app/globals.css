@@ -1,4 +1,4 @@
-/* Direction A "Selo" from the approved mockups: clean white/black, seal red, Barlow. Theme follows the phone. */
+/* Direction A "Selo" from the approved mockups: clean white/black, seal red, Barlow. Theme follows the phone unless the user picks one (data-theme). */
 :root {
   color-scheme: light dark;
   --bg: light-dark(#ffffff, #000000);
@@ -13,6 +13,14 @@
   --warn: light-dark(#b3570f, #f0913f);
   --radius: 14px;
   --condensed: var(--font-condensed), 'Arial Narrow', sans-serif;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }
 
 * {
@@ -85,6 +93,24 @@ p {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.14);
+  color: inherit;
+  cursor: pointer;
 }
 
 .topbar strong {
@@ -293,10 +319,13 @@ p {
 .navbar a {
   flex: 1;
   max-width: 180px;
-  text-align: center;
-  padding: 14px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 9px 0 8px;
   font-weight: 600;
-  font-size: 14px;
+  font-size: 12px;
   color: var(--mut);
   text-decoration: none;
 }

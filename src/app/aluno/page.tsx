@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { SignOut } from '@/components/sign-out';
+import { Topbar } from '@/components/topbar';
 import { RankSummary, WeekFeedback } from '@/components/student-summary';
 import { dateInTimeZone } from '@/domain/dates';
 import { getDb } from '@/db/client';
@@ -34,10 +34,7 @@ export default async function StudentHomePage({ searchParams }: { searchParams: 
 
   return (
     <div className="shell">
-      <header className="topbar">
-        <strong>{student.nickname ?? student.name}</strong>
-        <SignOut className="button small ghost" />
-      </header>
+      <Topbar title={student.nickname ?? student.name} />
       <main className="main">
         {viewer.students.length > 1 ? (
           <nav className="chips" aria-label="Aluno">
