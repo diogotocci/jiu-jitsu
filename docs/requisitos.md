@@ -30,9 +30,10 @@ Cada item traz a fase proposta: **V1**, **V2** ou **Futuro**. A justificativa da
 
 | Perfil | Pode | Fase |
 |---|---|---|
-| Professor (Davi) | Tudo. Único que gradua (grau e faixa), altera dados de jiu-jitsu, ajusta a barra e configura regras. | V1 |
-| Monitor / instrutor | Dar presença e escrever qualquer feedback por aula [P8]. | V1 |
-| Outro professor (Bernardo Belfort) | Usa o app para as aulas dele na Energizer [P9]. Permissões a definir (P9b). | V1 |
+| Professor (Davi) | Tudo, inclusive editar os dados de saúde [P10b]. | V1 |
+| Admin (Diogo) | O mesmo que o professor; só muda o nome exibido. | V1 |
+| Monitor / instrutor | O mesmo que o professor, menos editar dados de saúde (vê, mas não edita) [P8b, P10b]. | V1 |
+| Outro professor (Bernardo Belfort) | Usa o app para as aulas dele na Energizer [P9], com as mesmas permissões do Diogo (cadastrar como professor ou admin) [P9b]. | V1 |
 | Aluno adulto | Ver os próprios dados, responder feedback, editar dados pessoais. | V1 |
 | Responsável | Usa o app no lugar da criança; um login pode ter vários filhos. | V1 |
 
@@ -65,7 +66,7 @@ Cada item traz a fase proposta: **V1**, **V2** ou **Futuro**. A justificativa da
 ### 3.4 Presença [6.1 a 6.10]
 
 - O professor (ou monitor) marca a presença no fim da aula, numa lista com as fotos dos alunos [6.1, 6.2]. **V1**
-- Pode lançar presença atrasada até 7 dias depois da aula [6.3, P1]. **V1** (leitura nossa: a resposta da P1 fala do feedback; aplicamos o mesmo prazo à presença para ter uma regra só).
+- Pode lançar presença atrasada até 7 dias depois da aula [6.3, P1, P1b]. **V1**
 - Atraso ou saída no meio contam sempre; falta não é registrada, só presença [6.5, 6.6].
 - O aluno não contesta presença pelo app; fala pelo WhatsApp [6.4].
 - Contagens: presenças na graduação atual (informação principal) e, em aba separada, presenças totais [6.9]. O aluno vê só totais, não a lista de datas [6.10]. **V1**
@@ -240,12 +241,14 @@ Respondidas pelo professor em 14/12/2026 (já aplicadas acima):
 | P9 | Aulas do professor Bernardo? | Entram no app, e ele usaria o app. |
 | P10 | Dados de saúde? | O aluno pode ver as próprias informações de saúde. |
 
-Ainda em aberto (detalhes que sobraram das respostas; não travam o início da V1):
+Respostas do Davi de 15/12/2026 aos detalhes que sobraram:
 
-- **P8b.** O monitor pode ver as notas internas e as informações de saúde dos alunos? Proposta: saúde sim (segurança no treino), notas internas não.
-- **P9b.** O que o Bernardo pode fazer no app? Proposta: as mesmas permissões do monitor (presença e feedback nas aulas dele); só o Davi gradua e ajusta a barra.
-- **P10b.** Quem preenche e edita os dados de saúde? Proposta: o aluno informa no cadastro e pode editar; o professor também edita.
-- **P1b.** A presença retroativa segue o mesmo prazo de 7 dias depois da aula? Proposta: sim (aplicada acima).
+| # | Pergunta | Resposta |
+|---|---|---|
+| P1b | A presença atrasada segue o prazo de 7 dias? | Sim, 7 dias está bom. |
+| P8b | O que o monitor vê e pode fazer? | Tem a mesma permissão que o professor. |
+| P9b | O que o Bernardo pode fazer? | As mesmas permissões do Diogo. |
+| P10b | Quem edita os dados de saúde? | Só o professor. |
 
 Podem esperar (não bloqueiam a V1):
 

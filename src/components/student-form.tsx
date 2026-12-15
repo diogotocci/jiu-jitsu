@@ -20,10 +20,12 @@ export function StudentForm({
   action,
   values,
   submitLabel,
+  canEditHealth,
 }: {
   action: (state: FormState, formData: FormData) => Promise<FormState>;
   values: StudentFormValues;
   submitLabel: string;
+  canEditHealth: boolean;
 }) {
   return (
     <ActionForm action={action} submitLabel={submitLabel}>
@@ -64,10 +66,17 @@ export function StudentForm({
         Contato de emergência
         <input name="emergencyContact" defaultValue={values.emergencyContact ?? ''} />
       </label>
-      <label className="field">
-        Saúde e lesões
-        <textarea name="healthNotes" rows={3} defaultValue={values.healthNotes ?? ''} />
-      </label>
+      {canEditHealth ? (
+        <label className="field">
+          Saúde e lesões
+          <textarea name="healthNotes" rows={3} defaultValue={values.healthNotes ?? ''} />
+        </label>
+      ) : (
+        <div className="field">
+          Saúde e lesões (só o professor edita)
+          <p className="fixed-comment">{values.healthNotes ?? 'Nada informado.'}</p>
+        </div>
+      )}
     </ActionForm>
   );
 }

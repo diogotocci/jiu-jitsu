@@ -3,11 +3,11 @@
 import { revalidatePath } from 'next/cache';
 import { getDb } from '@/db/client';
 import { progressRulesInput, saveProgressRules } from '@/server/progress';
-import { requireTeacher } from '@/server/session';
+import { requireStaff } from '@/server/session';
 import type { FormState } from '../actions';
 
 export async function saveRules(_state: FormState, formData: FormData): Promise<FormState> {
-  const member = await requireTeacher();
+  const member = await requireStaff();
   const parsed = progressRulesInput.safeParse({
     classesPerBelt: {
       white: formData.get('white'),

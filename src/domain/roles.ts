@@ -3,7 +3,10 @@ export type StaffRole = (typeof STAFF_ROLES)[number];
 
 export const ROLE_LABELS: Record<StaffRole, string> = { teacher: 'Professor', admin: 'Admin', instructor: 'Monitor' };
 
-/** Admins have the same powers as teachers; the role only changes the label (for people who help run the app). */
-export function canManage(role: StaffRole): boolean {
+/**
+ * Everyone on the team has the same powers (Davi, 15/12/2026), except health data: only teachers edit it, and
+ * admins count as teachers. Instructors still see it.
+ */
+export function canEditHealth(role: StaffRole): boolean {
   return role !== 'instructor';
 }

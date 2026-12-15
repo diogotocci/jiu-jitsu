@@ -3,7 +3,7 @@ import { describeRank } from '@/domain/belts';
 import { dateInTimeZone } from '@/domain/dates';
 import { getDb } from '@/db/client';
 import { listStudentProgress } from '@/server/progress';
-import { requireTeacher } from '@/server/session';
+import { requireStaff } from '@/server/session';
 import { listStudents } from '@/server/students';
 
 type Row = { id: string; name: string; nickname: string | null; rank: string; percent: number | null };
@@ -26,7 +26,7 @@ async function loadRows(academyId: string, options: { archived: boolean; search:
 }
 
 export default async function StudentsPage({ searchParams }: { searchParams: Promise<{ q?: string; aba?: string; ordem?: string }> }) {
-  const member = await requireTeacher();
+  const member = await requireStaff();
   const { q = '', aba, ordem } = await searchParams;
   const archived = aba === 'inativos';
   const byProgress = !archived && ordem === 'progresso';

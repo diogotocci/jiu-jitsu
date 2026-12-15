@@ -33,6 +33,8 @@ export const studentInput = z.object({
 });
 
 export type StudentInput = z.infer<typeof studentInput>;
+/** Without `healthNotes` the stored value is kept (only teachers edit health data). */
+export type StudentSave = Omit<StudentInput, 'healthNotes'> & { healthNotes?: string | null };
 
 export async function listStudents(db: Database, options: { academyId: string; archived: boolean; search?: string }) {
   const search = options.search?.trim();
@@ -49,7 +51,7 @@ export async function listStudents(db: Database, options: { academyId: string; a
     .orderBy(asc(students.name));
 }
 
-export async function createStudent(db: Database, academyId: string, input: StudentInput) {
+export async function createStudent(db: Database, academyId: string, input: StudentSave) {
   const [created] = await db
     .insert(students)
     .values({ ...input, academyId })
@@ -57,7 +59,7 @@ export async function createStudent(db: Database, academyId: string, input: Stud
   return created.id;
 }
 
-export async function updateStudent(db: Database, academyId: string, studentId: string, input: StudentInput) {
+export async function updateStudent(db: Database, academyId: string, studentId: string, input: StudentSave) {
   await db
     .update(students)
     .set(input)

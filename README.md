@@ -9,7 +9,7 @@ Instruções para agentes de IA e comandos do projeto: [AGENTS.md](AGENTS.md).
 - **Professor:** cadastra alunos, monta a grade semanal, dá presença em cada aula de hoje até 7 dias atrás, lança aula fora da grade e escreve feedback "Mandou bem" ou "Para melhorar". Na ficha do aluno vê a faixa, as presenças no grau atual e no total, e os feedbacks dos últimos 7 dias.
 - **Barra de progresso:** cada aluno tem uma barra até o próximo grau. A meta de cada grau é um quarto das aulas mínimas da faixa (branca 80, azul, roxa e marrom 200) ou 15 aulas por grau nos kids, tudo editável em Regras. A barra cai 1 aula a cada 2 semanas sem treinar. O professor pode dar bônus ou descontar aulas, travar a barra e registrar a graduação, que zera a barra e fica no histórico. A lista "Perto de graduar" ordena os alunos pelo progresso.
 - **Comentários fixos:** pontos a melhorar, pontos positivos, sugestões de estudo e notas internas na ficha do aluno.
-- **Monitor:** dá presença e escreve feedback; não mexe em alunos nem na grade.
+- **Monitor:** pode fazer tudo o que o professor faz, menos editar os dados de saúde do aluno (vê, mas não edita).
 - O feedback some 7 dias depois de escrito e é apagado do banco.
 - **Aluno:** entra com o Google e vê a faixa, a barra de progresso, as presenças no grau atual, os feedbacks dos últimos 7 dias, que pode responder (a resposta aparece para o professor e some junto com o feedback), e os comentários fixos (sem as notas internas). O responsável que usa o mesmo e-mail para vários filhos escolhe o filho no topo.
 
@@ -28,7 +28,7 @@ Login: só com o Google, para todos. Não há cadastro pelo site: entra quem tem
    pnpm db:add-staff <email-do-davi> "Davi Caramalho" teacher
    ```
    Use o e-mail do Google de cada um. Monitores: `pnpm db:add-staff <email> "<nome>" instructor`, ou pela tela Equipe. A função `admin` tem os mesmos poderes do professor e só muda o nome exibido.
-6. Fazer o deploy. Quando uma PR mudar `src/db/schema.ts`, rodar `pnpm db:migrate` de novo antes do deploy.
+6. Fazer o deploy. Daí em diante, cada deploy de produção roda as migrations sozinho antes do build (`scripts/vercel-build.mjs`); os deploys de preview não mexem no banco.
 
 ## Rodar local
 

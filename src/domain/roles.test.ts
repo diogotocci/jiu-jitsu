@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { canManage } from './roles';
+import { canEditHealth } from './roles';
 
-describe('canManage', () => {
-  it('lets teachers and admins manage, but not instructors', () => {
-    expect(canManage('teacher')).toBe(true);
-    expect(canManage('admin')).toBe(true);
-    expect(canManage('instructor')).toBe(false);
+describe('canEditHealth', () => {
+  it('lets teachers and admins edit health data, but not instructors', () => {
+    expect(canEditHealth('teacher')).toBe(true);
+    expect(canEditHealth('admin')).toBe(true);
+    expect(canEditHealth('instructor')).toBe(false);
   });
 });

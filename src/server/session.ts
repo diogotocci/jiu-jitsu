@@ -4,7 +4,6 @@ import { redirect } from 'next/navigation';
 import { cache } from 'react';
 import { getDb } from '../db/client';
 import { auth } from '../lib/auth';
-import { canManage } from '../domain/roles';
 import { findViewerByEmail, type Viewer } from './viewer';
 
 /**
@@ -21,11 +20,4 @@ export async function requireStaff() {
   const viewer = await getViewer();
   if (viewer?.kind !== 'staff') redirect('/');
   return viewer.member;
-}
-
-/** Only teachers and admins edit students and the schedule; instructors record attendance and feedback. */
-export async function requireTeacher() {
-  const member = await requireStaff();
-  if (!canManage(member.role)) redirect('/professor');
-  return member;
 }
