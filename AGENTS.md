@@ -31,9 +31,9 @@ As skills ficam em `.agents/skills/<nome>/SKILL.md` (fonte da verdade) e são es
 
 ## 3. Projeto
 - Repositório: `https://github.com/diogotocci/jiu-jitsu` · branch padrão: `main`.
-- Stack: Next.js (App Router, TypeScript) na Vercel; Postgres (Neon pela Vercel) com Drizzle ORM; login com e-mail e senha (Better Auth). Node 22+ e pnpm.
+- Stack: Next.js (App Router, TypeScript) na Vercel; Postgres (Neon pela Vercel) com Drizzle ORM; login com Google (Better Auth). Node 22+ e pnpm.
 - Estrutura: `src/domain/` regras puras (datas, faixas, prazos de presença e feedback); `src/server/` acesso ao banco, uma função por operação, sempre filtrando por academia; `src/app/` telas e server actions (toda action checa o perfil com `requireStaff`/`requireTeacher`); `src/db/schema.ts` tabelas; `drizzle/` migrations geradas.
-- Login: no MVP só professor e monitores entram, com e-mail e senha; não existe cadastro público. O primeiro professor é criado por `pnpm db:add-staff`; os demais na tela Equipe (`src/server/staff.ts`, que usa o contexto do Better Auth para criar a conta e a senha). Cada um troca a senha em Minha conta. A cada requisição o e-mail da sessão precisa estar em `staff.email`. O aluno ainda não entra no app (o e-mail dele é obrigatório no cadastro para quando entrar).
+- Login: só com Google, para equipe e alunos; não existe cadastro público. O hook `databaseHooks.user.create.before` (`src/lib/create-auth.ts`) só cria conta para e-mails em `staff.email` ou em `students.email` de aluno ativo; os demais caem em "Conta não encontrada". Contas antigas com o mesmo e-mail são ligadas ao Google (`accountLinking`). A cada requisição `getViewer` (`src/server/session.ts`) resolve o e-mail da sessão: equipe primeiro, depois aluno (um responsável pode ter vários filhos). O primeiro professor é criado por `pnpm db:add-staff`; os demais na tela Equipe. Aluno vê só `/aluno`, sem notas internas.
 - Comandos:
   - `pnpm install` — instalar dependências;
   - `pnpm dev` — rodar local (precisa de `.env`, ver `.env.example`);
@@ -41,7 +41,7 @@ As skills ficam em `.agents/skills/<nome>/SKILL.md` (fonte da verdade) e são es
   - `pnpm lint` — Prettier + ESLint (regras locais em `eslint-rules/`); `pnpm lint:fix` corrige;
   - `pnpm typecheck` e `pnpm build`;
   - `pnpm db:generate` — gerar migration depois de mudar `src/db/schema.ts`; `pnpm db:migrate` — aplicar no banco do `DATABASE_URL`;
-  - `pnpm db:add-staff <email> "<nome>" [teacher|instructor]` — cadastrar professor ou monitor e definir a senha (pede no terminal ou lê `STAFF_PASSWORD`); rodar de novo troca a senha;
+  - `pnpm db:add-staff <email> "<nome>" [teacher|instructor]` — cadastrar professor ou monitor pelo e-mail do Google;
   - `graphify update .` — atualizar o grafo (instalar com `uv tool install graphifyy==0.9.120`); `graphify query "<pergunta>"` para descoberta. Ver `.agents/rules/graphify.md`.
 - Segurança de dependências: o Dependabot abre PR só para correções de vulnerabilidade; o CI (`.github/workflows/ci.yml`) roda lint, typecheck e testes em toda PR.
 - Privacidade: nunca usar dados reais de alunos em testes, fixtures, prints ou logs.

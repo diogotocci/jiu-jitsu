@@ -11,23 +11,24 @@ Instruções para agentes de IA e comandos do projeto: [AGENTS.md](AGENTS.md).
 - **Comentários fixos:** pontos a melhorar, pontos positivos, sugestões de estudo e notas internas na ficha do aluno.
 - **Monitor:** dá presença e escreve feedback; não mexe em alunos nem na grade.
 - O feedback some 7 dias depois de escrito e é apagado do banco.
-- O aluno ainda não entra no app. O e-mail dele é obrigatório no cadastro para quando entrar.
+- **Aluno:** entra com o Google e vê a faixa, a barra de progresso, as presenças no grau atual, os feedbacks dos últimos 7 dias e os comentários fixos (sem as notas internas). O responsável que usa o mesmo e-mail para vários filhos escolhe o filho no topo.
 
-Login: e-mail e senha, só para professor e monitores. Não há cadastro pelo site: o primeiro professor é criado pelo script abaixo, e depois o professor cadastra monitores e outros professores na tela Equipe, com uma senha inicial. Cada um troca a própria senha em Minha conta; se alguém esquecer, o professor define uma nova na Equipe.
+Login: só com o Google, para todos. Não há cadastro pelo site: entra quem tem o e-mail cadastrado pelo professor, como aluno (ficha do aluno) ou como equipe (tela Equipe). Quem entra com outro e-mail vê "Conta não encontrada. Fale com o professor". Contas antigas de e-mail e senha são ligadas sozinhas ao Google no primeiro acesso com o mesmo e-mail, sem perder nada.
 
 ## Colocar no ar (Vercel)
 
 1. **Projeto na Vercel:** importar o repositório `diogotocci/jiu-jitsu` (framework Next.js, detectado sozinho).
 2. **Banco:** na Vercel, Storage > Create Database > Neon (Postgres) e conectar ao projeto. Isso cria `DATABASE_URL`.
-3. **Variáveis na Vercel** (Settings > Environment Variables): `BETTER_AUTH_SECRET` (gerar com `openssl rand -base64 32`) e `BETTER_AUTH_URL` (`https://<seu-domínio>`).
-4. **Criar as tabelas e o professor**, do seu computador, com o `DATABASE_URL` do Neon no `.env`:
+3. **Login com Google:** no Google Cloud Console, criar um ID do cliente OAuth do tipo Aplicativo da Web, com a origem `https://<seu-domínio>` e o URI de redirecionamento `https://<seu-domínio>/api/auth/callback/google` (e `http://localhost:3000/api/auth/callback/google` para rodar local). Publicar a tela de consentimento em produção para qualquer conta Google entrar.
+4. **Variáveis na Vercel** (Settings > Environment Variables): `BETTER_AUTH_SECRET` (gerar com `openssl rand -base64 32`), `BETTER_AUTH_URL` (`https://<seu-domínio>`), `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET`.
+5. **Criar as tabelas e o professor**, do seu computador, com o `DATABASE_URL` do Neon no `.env`:
    ```
    pnpm install
    pnpm db:migrate
    pnpm db:add-staff <email-do-davi> "Davi Caramalho" teacher
    ```
-   O script pede a senha no terminal. Monitores: `pnpm db:add-staff <email> "<nome>" instructor`. Para trocar uma senha esquecida, rodar o mesmo comando de novo.
-5. Fazer o deploy. Quando uma PR mudar `src/db/schema.ts`, rodar `pnpm db:migrate` de novo antes do deploy.
+   Use o e-mail do Google de cada um. Monitores: `pnpm db:add-staff <email> "<nome>" instructor`, ou pela tela Equipe.
+6. Fazer o deploy. Quando uma PR mudar `src/db/schema.ts`, rodar `pnpm db:migrate` de novo antes do deploy.
 
 ## Rodar local
 
