@@ -1,5 +1,5 @@
 import { NavBar } from '@/components/nav-bar';
-import Link from 'next/link';
+import { SignOut } from '@/components/sign-out';
 import { requireStaff } from '@/server/session';
 
 export default async function TeacherLayout({ children }: { children: React.ReactNode }) {
@@ -18,9 +18,7 @@ export default async function TeacherLayout({ children }: { children: React.Reac
     <div className="shell">
       <header className="topbar">
         <strong>{member.name}</strong>
-        <Link className="button small ghost" href="/professor/conta">
-          Minha conta
-        </Link>
+        <SignOut className="button small ghost" />
       </header>
       <main className="main">{children}</main>
       <NavBar links={links} />
