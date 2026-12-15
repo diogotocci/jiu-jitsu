@@ -27,7 +27,7 @@ Login: só com o Google, para todos. Não há cadastro pelo site: entra quem tem
    pnpm db:migrate
    pnpm db:add-staff <email-do-davi> "Davi Caramalho" teacher
    ```
-   Use o e-mail do Google de cada um. Monitores: `pnpm db:add-staff <email> "<nome>" instructor`, ou pela tela Equipe.
+   Use o e-mail do Google de cada um. Monitores: `pnpm db:add-staff <email> "<nome>" instructor`, ou pela tela Equipe. A função `admin` tem os mesmos poderes do professor e só muda o nome exibido.
 6. Fazer o deploy. Quando uma PR mudar `src/db/schema.ts`, rodar `pnpm db:migrate` de novo antes do deploy.
 
 ## Rodar local

@@ -1,5 +1,6 @@
 import { and, asc, eq } from 'drizzle-orm';
 import { z } from 'zod';
+import { STAFF_ROLES } from '../domain/roles';
 import { staff, user } from '../db/schema';
 import type { Database } from '../db/types';
 import { normalizeEmail } from './viewer';
@@ -7,7 +8,7 @@ import { normalizeEmail } from './viewer';
 export const staffInput = z.object({
   name: z.string().trim().min(2, 'Informe o nome').max(120),
   email: z.string().trim().pipe(z.email('E-mail inválido')).transform(normalizeEmail),
-  role: z.enum(['teacher', 'instructor'], 'Escolha a função'),
+  role: z.enum(STAFF_ROLES, 'Escolha a função'),
 });
 
 export type StaffInput = z.infer<typeof staffInput>;

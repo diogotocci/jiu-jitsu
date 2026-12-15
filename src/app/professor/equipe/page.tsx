@@ -1,10 +1,9 @@
 import { ActionForm } from '@/components/action-form';
 import { getDb } from '@/db/client';
+import { ROLE_LABELS } from '@/domain/roles';
 import { requireTeacher } from '@/server/session';
 import { listStaff } from '@/server/staff';
 import { addMember, removeMember } from './actions';
-
-const ROLE_LABELS = { teacher: 'Professor', instructor: 'Monitor' } as const;
 
 export default async function TeamPage() {
   const member = await requireTeacher();
@@ -15,8 +14,8 @@ export default async function TeamPage() {
       <section className="section">
         <h1>Equipe</h1>
         <p className="muted">
-          Monitores dão presença e escrevem feedback. Professores também cadastram alunos, graduam e mudam a grade e as regras. Cada um
-          entra com o Google do e-mail cadastrado.
+          Monitores dão presença e escrevem feedback. Professores e admins também cadastram alunos, graduam e mudam a grade e as regras.
+          Cada um entra com o Google do e-mail cadastrado.
         </p>
         <ul className="list">
           {team.map((person) => (
@@ -59,6 +58,7 @@ export default async function TeamPage() {
             <select name="role" defaultValue="instructor">
               <option value="instructor">Monitor</option>
               <option value="teacher">Professor</option>
+              <option value="admin">Admin</option>
             </select>
           </label>
         </ActionForm>
