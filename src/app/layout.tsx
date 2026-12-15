@@ -11,6 +11,8 @@ const condensed = Barlow_Condensed({ subsets: ['latin'], weight: ['600', '700'],
 export const metadata: Metadata = {
   title: 'Davi Caramalho Jiu-Jitsu',
   description: 'Presenças e feedback dos treinos.',
+  // Name and full-screen mode when added to the iPhone home screen.
+  appleWebApp: { capable: true, title: 'Jiu-Jitsu', statusBarStyle: 'default' },
 };
 
 export const viewport: Viewport = {
