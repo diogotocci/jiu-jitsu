@@ -321,19 +321,10 @@ p {
   padding: 32px 24px;
 }
 
-.signin-seal {
-  width: 132px;
-  height: 132px;
-  border-radius: 50%;
-  background: var(--acc);
-  color: #fff;
-  display: grid;
-  place-items: center;
-  font: 700 54px/1 var(--condensed);
-  box-shadow:
-    inset 0 0 0 6px var(--acc),
-    inset 0 0 0 9px #fff;
+.signin-logo {
   margin-bottom: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--line);
 }
 
 .sticky-actions {
