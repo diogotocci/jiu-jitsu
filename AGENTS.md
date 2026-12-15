@@ -41,7 +41,7 @@ As skills ficam em `.agents/skills/<nome>/SKILL.md` (fonte da verdade) e são es
   - `pnpm lint` — Prettier + ESLint (regras locais em `eslint-rules/`); `pnpm lint:fix` corrige;
   - `pnpm typecheck` e `pnpm build`;
   - `pnpm db:generate` — gerar migration depois de mudar `src/db/schema.ts`; `pnpm db:migrate` — aplicar no banco do `DATABASE_URL`;
-  - `pnpm db:add-staff <email> "<nome>" [teacher|instructor]` — cadastrar professor ou monitor pelo e-mail do Google;
+  - `pnpm db:add-staff <email> "<nome>" [teacher|admin|instructor]` — cadastrar professor, admin (mesmos poderes do professor, só muda o nome) ou monitor pelo e-mail do Google; rodar de novo troca o nome e a função;
   - `graphify update .` — atualizar o grafo (instalar com `uv tool install graphifyy==0.9.120`); `graphify query "<pergunta>"` para descoberta. Ver `.agents/rules/graphify.md`.
 - Segurança de dependências: o Dependabot abre PR só para correções de vulnerabilidade; o CI (`.github/workflows/ci.yml`) roda lint, typecheck e testes em toda PR.
 - Privacidade: nunca usar dados reais de alunos em testes, fixtures, prints ou logs.

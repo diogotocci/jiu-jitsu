@@ -1,5 +1,6 @@
 import { boolean, date, index, integer, jsonb, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
 
+import { STAFF_ROLES } from '../domain/roles';
 import { DEFAULT_PROGRESS_RULES, type ProgressRules } from '../domain/progress';
 
 export * from './auth-schema';
@@ -20,7 +21,7 @@ const academyId = () =>
     .notNull()
     .references(() => academies.id, { onDelete: 'cascade' });
 
-/** Teachers and instructors: the only people who sign in. Matched to the auth user by e-mail. */
+/** Teachers, admins and instructors. Matched to the auth user by e-mail. */
 export const staff = pgTable(
   'staff',
   {
@@ -28,7 +29,7 @@ export const staff = pgTable(
     academyId: academyId(),
     email: text('email').notNull(),
     name: text('name').notNull(),
-    role: text('role', { enum: ['teacher', 'instructor'] }).notNull(),
+    role: text('role', { enum: STAFF_ROLES }).notNull(),
     createdAt: createdAt(),
   },
   (table) => [uniqueIndex('staff_email_unique').on(table.email)],

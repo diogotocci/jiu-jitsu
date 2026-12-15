@@ -1,5 +1,5 @@
-// Registers a teacher or instructor, who then signs in with the Google account of that e-mail.
-// Usage: node --env-file=.env scripts/add-staff.mjs <email> "<name>" [teacher|instructor]
+// Registers a teacher, admin or instructor, who then signs in with the Google account of that e-mail.
+// Usage: node --env-file=.env scripts/add-staff.mjs <email> "<name>" [teacher|admin|instructor]
 // Creates the academy on first run. Running it again for the same e-mail updates the name and role.
 // After the first teacher, the team screen in the app does the same.
 import postgres from 'postgres';
@@ -7,8 +7,8 @@ import postgres from 'postgres';
 const ACADEMY_NAME = 'Davi Caramalho Jiu-Jitsu';
 
 const [rawEmail, name, role = 'teacher'] = process.argv.slice(2);
-if (!rawEmail || !name || !['teacher', 'instructor'].includes(role)) {
-  console.error('ERROR usage: node scripts/add-staff.mjs <email> "<name>" [teacher|instructor]');
+if (!rawEmail || !name || !['teacher', 'admin', 'instructor'].includes(role)) {
+  console.error('ERROR usage: node scripts/add-staff.mjs <email> "<name>" [teacher|admin|instructor]');
   process.exit(1);
 }
 if (!process.env.DATABASE_URL) {
