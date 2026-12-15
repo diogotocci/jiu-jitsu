@@ -4,22 +4,22 @@ import { redirect } from 'next/navigation';
 import { cache } from 'react';
 import { getDb } from '../db/client';
 import { auth } from '../lib/auth';
-import { findStaffByEmail } from './viewer';
+import { findViewerByEmail, type Viewer } from './viewer';
 
 /**
- * The signed-in staff member, resolved once per request. Access is re-checked on every request, so removing
- * someone from the staff list blocks them right away.
+ * The signed-in person, resolved once per request. Access is re-checked on every request, so removing someone
+ * from the team or archiving a student blocks them right away.
  */
-export const getStaffMember = cache(async () => {
+export const getViewer = cache(async (): Promise<Viewer | null> => {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) return null;
-  return findStaffByEmail(getDb(), session.user.email);
+  return findViewerByEmail(getDb(), session.user.email);
 });
 
 export async function requireStaff() {
-  const member = await getStaffMember();
-  if (!member) redirect('/entrar');
-  return member;
+  const viewer = await getViewer();
+  if (viewer?.kind !== 'staff') redirect('/');
+  return viewer.member;
 }
 
 /** Only the head teacher edits students and the schedule; instructors record attendance and feedback. */
