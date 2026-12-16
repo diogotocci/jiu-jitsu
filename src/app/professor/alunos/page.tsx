@@ -5,6 +5,7 @@ import { getDb } from '@/db/client';
 import { listStudentProgress } from '@/server/progress';
 import { requireStaff } from '@/server/session';
 import { InviteLink } from '@/components/invite-link';
+import { PullToRefresh, RefreshButton } from '@/components/pull-to-refresh';
 import { getInviteCode } from '@/server/invites';
 import { listStudents } from '@/server/students';
 import { newInviteLink } from './actions';
@@ -44,10 +45,11 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
     pending ? getInviteCode(db, member.academyId) : null,
   ]);
 
-  return (
+  const content = (
     <section className="section">
       <div className="row">
         <h1 className="grow">Alunos</h1>
+        {pending ? <RefreshButton /> : null}
         <Link className="button small" href="/professor/alunos/novo">
           Novo aluno
         </Link>
@@ -113,4 +115,5 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
       )}
     </section>
   );
+  return pending ? <PullToRefresh>{content}</PullToRefresh> : content;
 }

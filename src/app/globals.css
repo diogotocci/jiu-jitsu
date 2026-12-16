@@ -546,3 +546,26 @@ p {
 .percent.is-ready {
   color: var(--good);
 }
+
+.refresh-button {
+  background: var(--chip);
+  color: var(--ink);
+}
+
+.pull-indicator {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--mut);
+  transition: height 0.15s;
+}
+
+.spin {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
