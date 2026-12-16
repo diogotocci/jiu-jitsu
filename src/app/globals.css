@@ -608,3 +608,8 @@ p {
   align-items: center;
   gap: 8px;
 }
+
+.row a.grow {
+  text-decoration: none;
+  color: inherit;
+}

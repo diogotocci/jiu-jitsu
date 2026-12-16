@@ -4,7 +4,7 @@ export function ClassPlaceFields({ team, locations }: { team: { id: string; name
     <div className="field-row">
       <label className="field">
         Local
-        <input name="location" list="class-locations" placeholder="Energizer, Santa Teresa..." />
+        <input name="location" list="class-locations" placeholder="Energizer" />
         <datalist id="class-locations">
           {locations.map((location) => (
             <option key={location} value={location} />
