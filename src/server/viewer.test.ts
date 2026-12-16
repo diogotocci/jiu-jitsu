@@ -23,8 +23,11 @@ describe('findViewerByEmail', () => {
   it('prefers the staff role when the e-mail is also a student', async () => {
     const { db, academyId } = await createTestDb();
     await db.insert(staff).values({ academyId, email: 'monitor@example.com', name: 'Monitor', role: 'instructor' });
-    await insertStudent(db, academyId, { email: 'monitor@example.com' });
-    expect((await findViewerByEmail(db, 'monitor@example.com')).kind).toBe('staff');
+    await insertStudent(db, academyId, { name: 'Monitor Aluno', email: 'monitor@example.com' });
+    const viewer = await findViewerByEmail(db, 'monitor@example.com');
+    expect(viewer.kind).toBe('staff');
+    // Staff who also train keep their student records, to open their own student view.
+    expect(viewer.kind === 'staff' && viewer.students.map((student) => student.name)).toEqual(['Monitor Aluno']);
   });
 
   it('does not recognize e-mails the teacher has not registered', async () => {

@@ -5,26 +5,29 @@ import type { Database } from '../db/types';
 export type StaffMember = typeof staff.$inferSelect;
 export type Student = typeof students.$inferSelect;
 
-export type Viewer = { kind: 'staff'; member: StaffMember } | { kind: 'student'; students: Student[] } | { kind: 'unknown' };
+export type Viewer =
+  { kind: 'staff'; member: StaffMember; students: Student[] } | { kind: 'student'; students: Student[] } | { kind: 'unknown' };
 
 export function normalizeEmail(email: string): string {
   return email.trim().toLowerCase();
 }
 
 /**
- * Who is behind a signed-in e-mail. Staff wins over student. A guardian e-mail can reach several students (kids).
- * Archived students lose access.
+ * Who is behind a signed-in e-mail. Staff wins over student, but keeps the students linked to the same e-mail so
+ * a team member who also trains can see their own student view. A guardian e-mail can reach several students
+ * (kids). Archived students lose access.
  */
 export async function findViewerByEmail(db: Database, email: string): Promise<Viewer> {
   const normalized = normalizeEmail(email);
-  const [member] = await db.select().from(staff).where(eq(staff.email, normalized)).limit(1);
-  if (member) return { kind: 'staff', member };
-
-  const linked = await db
-    .select()
-    .from(students)
-    .where(and(eq(students.email, normalized), isNull(students.archivedAt)))
-    .orderBy(asc(students.name));
+  const [[member], linked] = await Promise.all([
+    db.select().from(staff).where(eq(staff.email, normalized)).limit(1),
+    db
+      .select()
+      .from(students)
+      .where(and(eq(students.email, normalized), isNull(students.archivedAt)))
+      .orderBy(asc(students.name)),
+  ]);
+  if (member) return { kind: 'staff', member, students: linked };
   return linked.length > 0 ? { kind: 'student', students: linked } : { kind: 'unknown' };
 }
 
