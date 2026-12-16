@@ -13,7 +13,8 @@ import { getViewer } from '@/server/session';
 /** Read-only home of a student (or of a guardian, who can switch between their kids). Never shows internal notes. */
 export default async function StudentHomePage({ searchParams }: { searchParams: Promise<{ id?: string }> }) {
   const viewer = await getViewer();
-  if (viewer?.kind !== 'student') redirect('/');
+  // Students, guardians, and team members who also train (they get a way back to the panel).
+  if (!viewer || viewer.kind === 'unknown' || viewer.students.length === 0) redirect('/');
 
   // Only students linked to the signed-in e-mail can be selected.
   const requested = (await searchParams).id;
@@ -35,7 +36,10 @@ export default async function StudentHomePage({ searchParams }: { searchParams: 
 
   return (
     <div className="shell">
-      <Topbar title={student.nickname ?? student.name} />
+      <Topbar
+        title={student.nickname ?? student.name}
+        switchTo={viewer.kind === 'staff' ? { href: '/professor', label: 'Voltar ao painel' } : undefined}
+      />
       <main className="main">
         {viewer.students.length > 1 ? (
           <nav className="chips" aria-label="Aluno">
