@@ -19,7 +19,9 @@ export function PullToRefresh({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     let distance = 0;
     const onStart = (event: TouchEvent) => {
-      startY.current = window.scrollY === 0 ? event.touches[0].clientY : null;
+      // .main is the scrolling area of the app shell; only a pull from its very top refreshes.
+      const scrolled = document.querySelector('.main')?.scrollTop ?? window.scrollY;
+      startY.current = scrolled === 0 ? event.touches[0].clientY : null;
     };
     const onMove = (event: TouchEvent) => {
       if (startY.current === null) return;

@@ -18,6 +18,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   // Fixed zoom, like a native app (Diogo's request). Inputs use 16px text so iOS does not zoom in on focus.
   maximumScale: 1,
+  // Content reaches the home indicator area; the tab bar pads itself with env(safe-area-inset-bottom).
+  viewportFit: 'cover',
   userScalable: false,
   themeColor: '#8a1820',
 };

@@ -28,9 +28,15 @@
   min-width: 0;
 }
 
-/* No rubber-band bounce: short screens stay still, like a native app. */
+/*
+ * App shell: the page itself never scrolls; only .main does, between the top bar and the tab bar. iOS (above all
+ * the installed app) misplaces position: fixed and sticky bars after the keyboard or a scroll, so none are used.
+ * No rubber-band bounce: short screens stay still, like a native app.
+ */
 html,
 body {
+  height: 100%;
+  overflow: hidden;
   overscroll-behavior: none;
 }
 
@@ -86,15 +92,13 @@ p {
 .shell {
   max-width: 560px;
   margin: 0 auto;
-  min-height: 100dvh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
 }
 
 .topbar {
-  position: sticky;
-  top: 0;
-  z-index: 10;
+  flex-shrink: 0;
   background: var(--acc);
   color: #fff;
   padding: 14px 18px;
@@ -129,10 +133,17 @@ p {
 
 .main {
   flex: 1;
-  padding: 18px 18px 96px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: none;
+  padding: 18px 18px 24px;
   display: flex;
   flex-direction: column;
   gap: 22px;
+}
+
+.main > * {
+  flex-shrink: 0;
 }
 
 .section {
@@ -326,10 +337,7 @@ p {
 }
 
 .navbar {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  flex-shrink: 0;
   background: var(--bg);
   border-top: 1px solid var(--line);
   display: flex;
@@ -364,6 +372,7 @@ p {
 }
 
 .signin {
+  overflow-y: auto;
   justify-content: center;
   align-items: center;
   text-align: center;
@@ -379,7 +388,7 @@ p {
 
 .sticky-actions {
   position: sticky;
-  bottom: 64px;
+  bottom: 0;
   display: flex;
   align-items: center;
   gap: 12px;
