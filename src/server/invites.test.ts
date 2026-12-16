@@ -40,9 +40,9 @@ describe('invite link', () => {
     expect(await findAcademyByInvite(db, 'not-a-code')).toBeNull();
   });
 
-  it('requires every field of the self signup form except the nickname', () => {
-    expect(selfSignupInput.safeParse(form).success).toBe(true);
-    for (const field of ['name', 'birthDate', 'phone', 'emergencyContact', 'healthNotes', 'degreeSince'] as const) {
+  it('requires every field of the self signup form except the nickname and health', () => {
+    expect(selfSignupInput.safeParse({ ...form, nickname: '', healthNotes: '' }).success).toBe(true);
+    for (const field of ['name', 'birthDate', 'phone', 'emergencyContact', 'degreeSince'] as const) {
       expect(selfSignupInput.safeParse({ ...form, [field]: '' }).success, field).toBe(false);
     }
   });
