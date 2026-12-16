@@ -6,6 +6,7 @@ import type { FormState } from '@/app/professor/actions';
 import { getDb } from '@/db/client';
 import { auth } from '@/lib/auth';
 import { findAcademyByInvite, INVITE_COOKIE, requestToJoin, selfSignupInput } from '@/server/invites';
+import { readStudentForm } from '@/server/students';
 
 /** Keeps the invite code for the Google round trip, so the sign-in hook lets a new e-mail create an account. */
 export async function rememberInvite(code: string) {
@@ -16,19 +17,7 @@ export async function rememberInvite(code: string) {
 export async function signUp(code: string, _state: FormState, formData: FormData): Promise<FormState> {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) return { error: 'Entre com o Google de novo para continuar.' };
-  const text = (name: string) => String(formData.get(name) ?? '');
-  const parsed = selfSignupInput.safeParse({
-    name: text('name'),
-    nickname: text('nickname'),
-    birthDate: text('birthDate'),
-    phone: text('phone'),
-    emergencyContact: text('emergencyContact'),
-    healthNotes: text('healthNotes'),
-    belt: text('belt'),
-    degree: text('degree'),
-    degreeSince: text('degreeSince'),
-    cameFromOtherAcademy: formData.get('cameFromOtherAcademy') === 'on',
-  });
+  const parsed = selfSignupInput.safeParse(readStudentForm(formData));
   if (!parsed.success) return { error: parsed.error.issues[0].message };
   const result = await requestToJoin(getDb(), { code, email: session.user.email, input: parsed.data });
   if (result === 'invalid-code') return { error: 'Esse link não vale mais. Peça um novo ao professor.' };

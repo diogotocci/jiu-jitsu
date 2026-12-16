@@ -2,7 +2,7 @@ import { ActionForm } from '@/components/action-form';
 import { RankFields } from '@/components/rank-fields';
 import { describeRank, MAX_DEGREE } from '@/domain/belts';
 import { formatShortDate } from '@/domain/dates';
-import { promote, saveComments, saveProgressAdjustment } from '@/app/professor/alunos/[id]/actions';
+import { promote, saveComments, saveProgressAdjustment, toggleInjuryPause } from '@/app/professor/alunos/[id]/actions';
 
 type Student = {
   id: string;
@@ -10,6 +10,7 @@ type Student = {
   degree: number;
   progressAdjustment: number;
   progressLockedPercent: number | null;
+  injuryPausedSince: string | null;
   improvementNotes: string | null;
   strengthNotes: string | null;
   studySuggestions: string | null;
@@ -35,6 +36,9 @@ export function ProgressAdjustmentForm({ student, goal }: { student: Student; go
           Travar a barra no valor atual (por exemplo, enquanto um ponto a melhorar estiver pendente)
         </label>
       </ActionForm>
+      <form action={toggleInjuryPause.bind(null, student.id, !student.injuryPausedSince)}>
+        <button className="button ghost">{student.injuryPausedSince ? 'Encerrar pausa por lesão' : 'Pausar a barra por lesão'}</button>
+      </form>
     </section>
   );
 }

@@ -2,8 +2,9 @@
 
 import { useActionState, useState } from 'react';
 import type { FormState } from '@/app/professor/actions';
+import { Avatar } from '@/components/avatar';
 
-type Option = { id: string; name: string; detail: string };
+type Option = { id: string; name: string; detail: string; photoUpdatedAt: Date | null };
 
 export function AttendanceForm({
   action,
@@ -45,6 +46,7 @@ export function AttendanceForm({
                 checked={checked.has(student.id)}
                 onChange={() => toggle(student.id)}
               />
+              <Avatar student={student} />
               <span className="grow">
                 {student.name}
                 <span className="muted"> {student.detail}</span>

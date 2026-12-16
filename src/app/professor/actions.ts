@@ -7,7 +7,7 @@ import { dateInTimeZone } from '@/domain/dates';
 import { getDb } from '@/db/client';
 import { saveAttendance } from '@/server/attendance';
 import { addFeedback, deleteFeedback, feedbackInput } from '@/server/feedback';
-import { createExtraSession, getSession, openScheduledSession, sessionInput } from '@/server/schedule';
+import { createExtraSession, getSession, openScheduledSession, readClassForm, sessionInput } from '@/server/schedule';
 import { requireStaff } from '@/server/session';
 
 export type FormState = { error?: string; ok?: boolean };
@@ -31,11 +31,7 @@ export async function openClass(formData: FormData) {
 
 export async function addExtraClass(_state: FormState, formData: FormData): Promise<FormState> {
   const member = await requireStaff();
-  const parsed = sessionInput.safeParse({
-    date: text(formData, 'date'),
-    startTime: text(formData, 'startTime'),
-    title: text(formData, 'title'),
-  });
+  const parsed = sessionInput.safeParse(readClassForm(formData));
   if (!parsed.success) return { error: parsed.error.issues[0].message };
   if (!canRecordAttendance(parsed.data.date, dateInTimeZone(new Date()))) {
     return { error: 'Só dá para lançar aulas de hoje até 7 dias atrás.' };

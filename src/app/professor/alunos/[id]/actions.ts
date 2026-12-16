@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { dateInTimeZone } from '@/domain/dates';
 import { getDb } from '@/db/client';
+import { setInjuryPause } from '@/server/engagement';
 import { adjustProgress, fixedCommentsInput, promoteStudent, promotionInput, saveFixedComments } from '@/server/progress';
 import { requireStaff } from '@/server/session';
 import { z } from 'zod';
@@ -58,4 +59,12 @@ export async function promote(studentId: string, _state: FormState, formData: Fo
   });
   if (!promoted) return { error: 'Escolha um grau ou faixa acima do atual.' };
   return done(studentId);
+}
+
+/** Starts or ends an injury pause: the bar stays where it is and the student leaves the missing list. */
+export async function toggleInjuryPause(studentId: string, paused: boolean) {
+  const member = await requireStaff();
+  await setInjuryPause(getDb(), { academyId: member.academyId, studentId, paused, today: dateInTimeZone(new Date()) });
+  done(studentId);
+  revalidatePath('/professor');
 }

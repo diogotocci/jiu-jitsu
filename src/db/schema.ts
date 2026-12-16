@@ -50,6 +50,15 @@ export const students = pgTable(
     phone: text('phone'),
     emergencyContact: text('emergency_contact'),
     healthNotes: text('health_notes'),
+    // Health plan and where to take the student in an emergency (requirements 3.2). Edited like healthNotes.
+    healthPlan: text('health_plan'),
+    guardianName: text('guardian_name'),
+    weightKg: integer('weight_kg'),
+    academyStartDate: date('academy_start_date'),
+    bjjStartDate: date('bjj_start_date'),
+    previousAcademy: text('previous_academy'),
+    goal: text('goal'),
+    trainingsPerWeek: integer('trainings_per_week'),
     belt: text('belt').notNull(),
     degree: integer('degree').notNull().default(0),
     // Attendance in the current degree counts classes on or after this date.
@@ -64,6 +73,11 @@ export const students = pgTable(
     // Progress bar adjustments (requirements 3.8): bonus or penalty in classes, and the lock ceiling.
     progressAdjustment: integer('progress_adjustment').notNull().default(0),
     progressLockedPercent: integer('progress_locked_percent'),
+    // Injury pause: the bar does not drop for inactivity, and the student is not listed as missing.
+    injuryPausedSince: date('injury_paused_since'),
+    injuryResumedOn: date('injury_resumed_on'),
+    // Set when the student has a photo (stored in student_photos); also busts the image cache.
+    photoUpdatedAt: timestamp('photo_updated_at', { withTimezone: true }),
     archivedAt: timestamp('archived_at', { withTimezone: true }),
     // Set while a student who signed up through the invite link waits for the teacher's approval.
     pendingSince: timestamp('pending_since', { withTimezone: true }),
@@ -79,6 +93,8 @@ export const classSlots = pgTable('class_slots', {
   weekday: integer('weekday').notNull(),
   startTime: text('start_time').notNull(),
   title: text('title').notNull(),
+  location: text('location'),
+  instructorId: uuid('instructor_id').references(() => staff.id, { onDelete: 'set null' }),
   createdAt: createdAt(),
 });
 
@@ -92,6 +108,8 @@ export const classSessions = pgTable(
     date: date('date').notNull(),
     startTime: text('start_time').notNull(),
     title: text('title').notNull(),
+    location: text('location'),
+    instructorId: uuid('instructor_id').references(() => staff.id, { onDelete: 'set null' }),
     createdAt: createdAt(),
   },
   (table) => [
@@ -153,3 +171,11 @@ export const promotions = pgTable(
   },
   (table) => [index('promotions_student_idx').on(table.studentId)],
 );
+
+/** Small JPEG (data URL) shown on the roll call. Kept apart so student queries stay light. */
+export const studentPhotos = pgTable('student_photos', {
+  studentId: uuid('student_id')
+    .primaryKey()
+    .references(() => students.id, { onDelete: 'cascade' }),
+  dataUrl: text('data_url').notNull(),
+});

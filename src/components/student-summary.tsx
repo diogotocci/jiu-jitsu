@@ -24,7 +24,7 @@ export function RankSummary({
   progress,
   attendance,
 }: {
-  student: { belt: string; degree: number; progressLockedPercent: number | null };
+  student: { belt: string; degree: number; progressLockedPercent: number | null; injuryPausedSince: string | null };
   progress: { percent: number } | null;
   attendance: { inDegree: number; total: number };
 }) {
@@ -33,6 +33,11 @@ export function RankSummary({
       <Belt belt={student.belt} degree={student.degree} />
       <p className="rank-name">{describeRank(student.belt, student.degree)}</p>
       {progress ? <ProgressBar percent={progress.percent} isLocked={student.progressLockedPercent !== null} /> : null}
+      {student.injuryPausedSince ? (
+        <p className="notice">
+          Barra pausada por lesão desde {formatShortDate(student.injuryPausedSince)}. Ela não cai enquanto durar a pausa.
+        </p>
+      ) : null}
       <div className="stats">
         <p>
           <span className="stat stat-small">{attendance.inDegree}</span>

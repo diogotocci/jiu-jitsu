@@ -1,7 +1,8 @@
 import { ActionForm } from '@/components/action-form';
 import { addExtraClass } from '@/app/professor/actions';
+import { ClassPlaceFields } from '@/components/class-place-fields';
 
-export function ExtraClassForm({ date }: { date: string }) {
+export function ExtraClassForm({ date, ...place }: { date: string; team: { id: string; name: string }[]; locations: string[] }) {
   return (
     <details className="notice">
       <summary>Lançar aula fora da grade</summary>
@@ -18,6 +19,7 @@ export function ExtraClassForm({ date }: { date: string }) {
               <input name="title" placeholder="Particular, open mat..." required />
             </label>
           </div>
+          <ClassPlaceFields {...place} />
         </ActionForm>
       </div>
     </details>

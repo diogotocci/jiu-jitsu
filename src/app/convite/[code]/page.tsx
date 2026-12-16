@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { redirect } from 'next/navigation';
 import { GoogleSignIn } from '@/components/google-sign-in';
 import { SignOut } from '@/components/sign-out';
-import { StudentForm } from '@/components/student-form';
+import { emptyStudent, StudentForm } from '@/components/student-form';
 import { dateInTimeZone } from '@/domain/dates';
 import { getDb } from '@/db/client';
 import { auth } from '@/lib/auth';
@@ -75,19 +75,7 @@ export default async function InvitePage({
             submitLabel="Enviar cadastro"
             canEditHealth
             isSignup
-            values={{
-              name: session?.user.name ?? '',
-              nickname: null,
-              email: '',
-              birthDate: null,
-              phone: null,
-              emergencyContact: null,
-              healthNotes: null,
-              belt: 'white',
-              degree: 0,
-              degreeSince: dateInTimeZone(new Date()),
-              cameFromOtherAcademy: false,
-            }}
+            values={emptyStudent(dateInTimeZone(new Date()), session?.user.name ?? '')}
           />
         </section>
         <SignOut className="button ghost" />

@@ -8,6 +8,10 @@ Instruções para agentes de IA e comandos do projeto: [AGENTS.md](AGENTS.md).
 
 - **Professor:** cadastra alunos, monta a grade semanal, dá presença em cada aula de hoje até 7 dias atrás, lança aula fora da grade e escreve feedback "Mandou bem" ou "Para melhorar". Na ficha do aluno vê a faixa, as presenças no grau atual e no total, e os feedbacks dos últimos 7 dias.
 - **Barra de progresso:** cada aluno tem uma barra até o próximo grau. A meta de cada grau é um quarto das aulas mínimas da faixa (branca 80, azul, roxa e marrom 200) ou 15 aulas por grau nos kids, tudo editável em Regras. A barra cai 1 aula a cada 2 semanas sem treinar. O professor pode dar bônus ou descontar aulas, travar a barra e registrar a graduação, que zera a barra e fica no histórico. A lista "Perto de graduar" ordena os alunos pelo progresso.
+- **Tela inicial do professor:** além das aulas do dia, mostra os pedidos de cadastro esperando aprovação, quem está perto de graduar (80% ou mais), os sumidos (uma semana ou mais sem treinar, com botão de WhatsApp e mensagem pronta) e os aniversários da semana.
+- **Ficha completa:** peso, responsável, plano de saúde, início na academia e no jiu-jitsu, academia anterior, objetivo e treinos por semana. Foto do aluno (a equipe ou o próprio aluno envia; aparece na presença e na lista).
+- **Pausa por lesão:** congela a barra e tira o aluno da lista de sumidos; ao encerrar, a contagem de inatividade recomeça do dia da volta.
+- **Local e professor da aula:** cada aula da grade ou fora dela pode ter local (por exemplo, Energizer ou Santa Teresa) e professor.
 - **Comentários fixos:** pontos a melhorar, pontos positivos, sugestões de estudo e notas internas na ficha do aluno.
 - **Monitor:** pode fazer tudo o que o professor faz, menos editar os dados de saúde do aluno (vê, mas não edita).
 - O feedback some 7 dias depois de escrito e é apagado do banco.

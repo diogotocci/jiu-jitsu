@@ -1,11 +1,26 @@
 import Link from 'next/link';
 import { ExtraClassForm } from '@/components/extra-class-form';
+import { TeacherDashboard } from '@/components/teacher-dashboard';
 import { recordableDates } from '@/domain/attendance';
 import { dateInTimeZone, formatShortDate } from '@/domain/dates';
 import { getDb } from '@/db/client';
-import { listClassesOn } from '@/server/schedule';
+import { type ClassOnDate, describeClassPlace, listClassesOn, listLocations } from '@/server/schedule';
+import { listStaff } from '@/server/staff';
+import { listBirthdays, listMissingStudents } from '@/server/engagement';
+import { listStudentProgress } from '@/server/progress';
+import { listStudents } from '@/server/students';
 import { requireStaff } from '@/server/session';
 import { openClass } from './actions';
+
+function ClassTitle({ item }: { item: ClassOnDate }) {
+  const place = describeClassPlace(item);
+  return (
+    <span className="grow">
+      {item.title}
+      {place ? <span className="muted student-rank">{place}</span> : null}
+    </span>
+  );
+}
 
 export default async function ClassesPage({ searchParams }: { searchParams: Promise<{ data?: string }> }) {
   const member = await requireStaff();
@@ -13,7 +28,17 @@ export default async function ClassesPage({ searchParams }: { searchParams: Prom
   const dates = recordableDates(today);
   const requested = (await searchParams).data;
   const date = requested && dates.includes(requested) ? requested : today;
-  const classes = await listClassesOn(getDb(), member.academyId, date);
+  const db = getDb();
+  const { academyId } = member;
+  const [classes, team, locations, pending, progress, missing, birthdays] = await Promise.all([
+    listClassesOn(db, academyId, date),
+    listStaff(db, academyId),
+    listLocations(db, academyId),
+    listStudents(db, { academyId, archived: false, pending: true }),
+    listStudentProgress(db, { academyId, today }),
+    listMissingStudents(db, { academyId, today }),
+    listBirthdays(db, { academyId, today }),
+  ]);
 
   return (
     <>
@@ -44,7 +69,7 @@ export default async function ClassesPage({ searchParams }: { searchParams: Prom
                 {item.sessionId ? (
                   <Link className="row" href={`/professor/aula/${item.sessionId}`}>
                     <span className="time">{item.startTime}</span>
-                    <span className="grow">{item.title}</span>
+                    <ClassTitle item={item} />
                     <span className="muted">Ver presença</span>
                   </Link>
                 ) : (
@@ -52,7 +77,7 @@ export default async function ClassesPage({ searchParams }: { searchParams: Prom
                     <input type="hidden" name="slotId" value={item.slotId ?? ''} />
                     <input type="hidden" name="date" value={date} />
                     <span className="time">{item.startTime}</span>
-                    <span className="grow">{item.title}</span>
+                    <ClassTitle item={item} />
                     <button className="button small">Dar presença</button>
                   </form>
                 )}
@@ -60,8 +85,10 @@ export default async function ClassesPage({ searchParams }: { searchParams: Prom
             ))}
           </ul>
         )}
-        <ExtraClassForm date={date} />
+        <ExtraClassForm date={date} team={team} locations={locations} />
       </section>
+
+      <TeacherDashboard pendingCount={pending.length} progress={progress} missing={missing} birthdays={birthdays} />
     </>
   );
 }
