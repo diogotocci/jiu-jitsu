@@ -10,7 +10,7 @@ import { listStudentFeedback, purgeExpiredFeedback } from '@/server/feedback';
 import { listPromotions, listStudentProgress } from '@/server/progress';
 import { requireStaff } from '@/server/session';
 import { isUuid } from '@/server/viewer';
-import { saveStudent, toggleArchived } from '../actions';
+import { approveRequest, rejectRequest, saveStudent, toggleArchived } from '../actions';
 
 export default async function StudentPage({ params }: { params: Promise<{ id: string }> }) {
   const member = await requireStaff();
@@ -35,6 +35,21 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
         <h1>{student.name}</h1>
         {isArchived ? <p className="notice">Aluno inativo. Não aparece na lista de presença.</p> : null}
       </header>
+      {student.pendingSince ? (
+        <section className="section card">
+          <p>
+            <strong>Pedido de cadastro pelo link.</strong> Confira os dados e a faixa abaixo, corrija o que precisar e confirme.
+          </p>
+          <div className="row-actions">
+            <form action={approveRequest.bind(null, student.id)}>
+              <button className="button">Aprovar</button>
+            </form>
+            <form action={rejectRequest.bind(null, student.id)}>
+              <button className="button ghost">Recusar</button>
+            </form>
+          </div>
+        </section>
+      ) : null}
       <RankSummary student={student} progress={progress} attendance={attendance} />
       <WeekFeedback feedback={feedback} now={now} />
       <FixedCommentsForm student={student} />

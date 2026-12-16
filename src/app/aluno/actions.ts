@@ -9,7 +9,7 @@ import { getViewer } from '@/server/session';
 /** A student (or guardian) answers one of their feedbacks. Leaving the text empty removes the answer. */
 export async function replyFeedback(feedbackId: string, _state: FormState, formData: FormData): Promise<FormState> {
   const viewer = await getViewer();
-  if (!viewer || viewer.kind === 'unknown') return { error: 'Entre de novo para responder.' };
+  if (!viewer || viewer.kind === 'unknown' || viewer.kind === 'pending') return { error: 'Entre de novo para responder.' };
   const parsed = replyInput.safeParse(String(formData.get('reply') ?? ''));
   if (!parsed.success) return { error: parsed.error.issues[0].message };
   const saved = await replyToFeedback(getDb(), {

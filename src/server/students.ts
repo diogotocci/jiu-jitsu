@@ -36,7 +36,8 @@ export type StudentInput = z.infer<typeof studentInput>;
 /** Without `healthNotes` the stored value is kept (only teachers edit health data). */
 export type StudentSave = Omit<StudentInput, 'healthNotes'> & { healthNotes?: string | null };
 
-export async function listStudents(db: Database, options: { academyId: string; archived: boolean; search?: string }) {
+/** Active, archived, or (with `pending`) sign-up requests waiting for approval. */
+export async function listStudents(db: Database, options: { academyId: string; archived: boolean; pending?: boolean; search?: string }) {
   const search = options.search?.trim();
   return db
     .select()
@@ -45,6 +46,7 @@ export async function listStudents(db: Database, options: { academyId: string; a
       and(
         eq(students.academyId, options.academyId),
         options.archived ? isNotNull(students.archivedAt) : isNull(students.archivedAt),
+        options.pending ? isNotNull(students.pendingSince) : isNull(students.pendingSince),
         search ? or(ilike(students.name, `%${search}%`), ilike(students.nickname, `%${search}%`)) : undefined,
       ),
     )

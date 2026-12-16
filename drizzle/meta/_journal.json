@@ -22,6 +22,13 @@
       "when": 1797342084205,
       "tag": "0002_feedback_reply",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797389718537,
+      "tag": "0003_student_invites",
+      "breakpoints": true
     }
   ]
 }

@@ -57,7 +57,12 @@ export async function listStudentProgress(db: Database, options: { academyId: st
       .from(students)
       .leftJoin(attendances, eq(attendances.studentId, students.id))
       .leftJoin(classSessions, eq(classSessions.id, attendances.sessionId))
-      .where(and(eq(students.academyId, academyId), studentId ? eq(students.id, studentId) : isNull(students.archivedAt)))
+      .where(
+        and(
+          eq(students.academyId, academyId),
+          studentId ? eq(students.id, studentId) : and(isNull(students.archivedAt), isNull(students.pendingSince)),
+        ),
+      )
       .groupBy(students.id)
       .orderBy(asc(students.name)),
   ]);

@@ -6,7 +6,10 @@ export type StaffMember = typeof staff.$inferSelect;
 export type Student = typeof students.$inferSelect;
 
 export type Viewer =
-  { kind: 'staff'; member: StaffMember; students: Student[] } | { kind: 'student'; students: Student[] } | { kind: 'unknown' };
+  | { kind: 'staff'; member: StaffMember; students: Student[] }
+  | { kind: 'student'; students: Student[] }
+  | { kind: 'pending' }
+  | { kind: 'unknown' };
 
 export function normalizeEmail(email: string): string {
   return email.trim().toLowerCase();
@@ -15,7 +18,7 @@ export function normalizeEmail(email: string): string {
 /**
  * Who is behind a signed-in e-mail. Staff wins over student, but keeps the students linked to the same e-mail so
  * a team member who also trains can see their own student view. A guardian e-mail can reach several students
- * (kids). Archived students lose access.
+ * (kids). Archived students lose access; sign-up requests not yet approved are `pending`.
  */
 export async function findViewerByEmail(db: Database, email: string): Promise<Viewer> {
   const normalized = normalizeEmail(email);
@@ -27,8 +30,11 @@ export async function findViewerByEmail(db: Database, email: string): Promise<Vi
       .where(and(eq(students.email, normalized), isNull(students.archivedAt)))
       .orderBy(asc(students.name)),
   ]);
-  if (member) return { kind: 'staff', member, students: linked };
-  return linked.length > 0 ? { kind: 'student', students: linked } : { kind: 'unknown' };
+  const active = linked.filter((student) => student.pendingSince === null);
+  if (member) return { kind: 'staff', member, students: active };
+  if (active.length > 0) return { kind: 'student', students: active };
+  // Signed up through the invite link and waiting for the teacher's approval.
+  return linked.length > 0 ? { kind: 'pending' } : { kind: 'unknown' };
 }
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

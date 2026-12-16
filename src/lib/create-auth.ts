@@ -3,11 +3,11 @@ import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { nextCookies } from 'better-auth/next-js';
 import * as schema from '../db/schema';
 import type { Database } from '../db/types';
-import { findViewerByEmail } from '../server/viewer';
+import { canCreateAccount, INVITE_COOKIE } from '../server/invites';
 
 /**
  * Google sign-in for everyone. An account is created only for e-mails the teacher registered (staff or student),
- * so there is no sign-up step. Accounts created before Google (e-mail and password) are linked to the Google
+ * or for someone who opened the academy's invite link (the invite page sets a cookie before going to Google). Accounts created before Google (e-mail and password) are linked to the Google
  * sign-in by e-mail, keeping the same user.
  */
 export function createAuth(db: Database) {
@@ -26,7 +26,7 @@ export function createAuth(db: Database) {
     databaseHooks: {
       user: {
         create: {
-          before: async (user) => (await findViewerByEmail(db, user.email)).kind !== 'unknown',
+          before: async (user, context) => canCreateAccount(db, user.email, context?.getCookie(INVITE_COOKIE) ?? null),
         },
       },
     },

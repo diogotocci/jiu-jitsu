@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
+import { SignOut } from '@/components/sign-out';
 import { Topbar } from '@/components/topbar';
 import { replyFeedback } from './actions';
 import { RankSummary, WeekFeedback } from '@/components/student-summary';
@@ -14,6 +15,15 @@ import { getViewer } from '@/server/session';
 export default async function StudentHomePage({ searchParams }: { searchParams: Promise<{ id?: string }> }) {
   const viewer = await getViewer();
   // Students, guardians, and team members who also train (they get a way back to the panel).
+  if (viewer?.kind === 'pending') {
+    return (
+      <main className="shell signin">
+        <h1>Cadastro enviado</h1>
+        <p className="notice">O professor vai conferir os seus dados e confirmar o cadastro. Depois disso, é só abrir o app de novo.</p>
+        <SignOut className="button ghost" />
+      </main>
+    );
+  }
   if (!viewer || viewer.kind === 'unknown' || viewer.students.length === 0) redirect('/');
 
   // Only students linked to the signed-in e-mail can be selected.
