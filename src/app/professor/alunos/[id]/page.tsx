@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import { PhotoPicker } from '@/components/photo-picker';
 import { StudentForm } from '@/components/student-form';
 import { canEditHealth } from '@/domain/roles';
 import { FixedCommentsForm, PromotionForm, ProgressAdjustmentForm } from '@/components/student-progress-forms';
@@ -32,6 +33,7 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
   return (
     <>
       <header className="section">
+        <PhotoPicker student={student} />
         <h1>{student.name}</h1>
         {isArchived ? <p className="notice">Aluno inativo. Não aparece na lista de presença.</p> : null}
       </header>

@@ -59,6 +59,7 @@ export default async function ClassSessionPage({ params }: { params: Promise<{ i
                   id: student.id,
                   name: student.nickname ? `${student.name} (${student.nickname})` : student.name,
                   detail: describeRank(student.belt, student.degree),
+                  photoUpdatedAt: student.photoUpdatedAt,
                 }))}
               />
             )}

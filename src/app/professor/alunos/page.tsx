@@ -8,9 +8,10 @@ import { InviteLink } from '@/components/invite-link';
 import { PullToRefresh, RefreshButton } from '@/components/pull-to-refresh';
 import { getInviteCode } from '@/server/invites';
 import { listStudents } from '@/server/students';
+import { Avatar } from '@/components/avatar';
 import { newInviteLink } from './actions';
 
-type Row = { id: string; name: string; nickname: string | null; rank: string; percent: number | null };
+type Row = { id: string; name: string; nickname: string | null; photoUpdatedAt: Date | null; rank: string; percent: number | null };
 
 async function loadRows(
   academyId: string,
@@ -100,6 +101,7 @@ export default async function StudentsPage({ searchParams }: { searchParams: Pro
           {rows.map((student) => (
             <li key={student.id}>
               <Link className="row" href={`/professor/alunos/${student.id}`}>
+                <Avatar student={student} />
                 <span className="grow">
                   {student.name}
                   {student.nickname ? <span className="muted"> ({student.nickname})</span> : null}

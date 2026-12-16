@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import { SignOut } from '@/components/sign-out';
 import { Topbar } from '@/components/topbar';
 import { replyFeedback } from './actions';
+import { PhotoPicker } from '@/components/photo-picker';
 import { RankSummary, WeekFeedback } from '@/components/student-summary';
 import { dateInTimeZone } from '@/domain/dates';
 import { getDb } from '@/db/client';
@@ -60,6 +61,7 @@ export default async function StudentHomePage({ searchParams }: { searchParams: 
             ))}
           </nav>
         ) : null}
+        <PhotoPicker student={student} />
         <RankSummary student={student} progress={progress} attendance={attendance} />
         {progress?.isReady ? <p className="notice">Você está apto para a avaliação. O professor vai marcar a avaliação com você.</p> : null}
         <WeekFeedback feedback={feedback} now={now} replyAction={replyFeedback} />
