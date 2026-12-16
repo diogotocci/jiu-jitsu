@@ -13,7 +13,7 @@ Instruções para agentes de IA e comandos do projeto: [AGENTS.md](AGENTS.md).
 - O feedback some 7 dias depois de escrito e é apagado do banco.
 - **Aluno:** entra com o Google e vê a faixa, a barra de progresso, as presenças no grau atual, os feedbacks dos últimos 7 dias, que pode responder (a resposta aparece para o professor e some junto com o feedback), e os comentários fixos (sem as notas internas). O responsável que usa o mesmo e-mail para vários filhos escolhe o filho no topo.
 
-Login: só com o Google, para todos. Não há cadastro pelo site: entra quem tem o e-mail cadastrado pelo professor, como aluno (ficha do aluno) ou como equipe (tela Equipe). Quem entra com outro e-mail vê "Conta não encontrada. Fale com o professor". Contas antigas de e-mail e senha são ligadas sozinhas ao Google no primeiro acesso com o mesmo e-mail, sem perder nada.
+Login: só com o Google, para todos. Entra quem tem o e-mail cadastrado pelo professor, como aluno (ficha do aluno) ou como equipe (tela Equipe). O aluno também pode se cadastrar pelo link de convite (Alunos > Pedidos): entra com o Google, preenche os dados e espera o professor aprovar. Quem entra com outro e-mail vê "Conta não encontrada. Fale com o professor". Contas antigas de e-mail e senha são ligadas sozinhas ao Google no primeiro acesso com o mesmo e-mail, sem perder nada.
 
 ## Colocar no ar (Vercel)
 
