@@ -1,10 +1,14 @@
 import Link from 'next/link';
 import { ExtraClassForm } from '@/components/extra-class-form';
+import { TeacherDashboard } from '@/components/teacher-dashboard';
 import { recordableDates } from '@/domain/attendance';
 import { dateInTimeZone, formatShortDate } from '@/domain/dates';
 import { getDb } from '@/db/client';
 import { type ClassOnDate, describeClassPlace, listClassesOn, listLocations } from '@/server/schedule';
 import { listStaff } from '@/server/staff';
+import { listBirthdays, listMissingStudents } from '@/server/engagement';
+import { listStudentProgress } from '@/server/progress';
+import { listStudents } from '@/server/students';
 import { requireStaff } from '@/server/session';
 import { openClass } from './actions';
 
@@ -25,10 +29,15 @@ export default async function ClassesPage({ searchParams }: { searchParams: Prom
   const requested = (await searchParams).data;
   const date = requested && dates.includes(requested) ? requested : today;
   const db = getDb();
-  const [classes, team, locations] = await Promise.all([
-    listClassesOn(db, member.academyId, date),
-    listStaff(db, member.academyId),
-    listLocations(db, member.academyId),
+  const { academyId } = member;
+  const [classes, team, locations, pending, progress, missing, birthdays] = await Promise.all([
+    listClassesOn(db, academyId, date),
+    listStaff(db, academyId),
+    listLocations(db, academyId),
+    listStudents(db, { academyId, archived: false, pending: true }),
+    listStudentProgress(db, { academyId, today }),
+    listMissingStudents(db, { academyId, today }),
+    listBirthdays(db, { academyId, today }),
   ]);
 
   return (
@@ -78,6 +87,8 @@ export default async function ClassesPage({ searchParams }: { searchParams: Prom
         )}
         <ExtraClassForm date={date} team={team} locations={locations} />
       </section>
+
+      <TeacherDashboard pendingCount={pending.length} progress={progress} missing={missing} birthdays={birthdays} />
     </>
   );
 }

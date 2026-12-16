@@ -578,3 +578,9 @@ p {
     transform: rotate(360deg);
   }
 }
+
+.dashboard-link {
+  display: block;
+  text-decoration: none;
+  font-weight: 600;
+}

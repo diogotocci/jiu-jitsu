@@ -77,6 +77,8 @@ export async function listStudentProgress(db: Database, options: { academyId: st
       today,
       adjustment: student.progressAdjustment,
       lockedPercent: student.progressLockedPercent,
+      pausedSince: student.injuryPausedSince,
+      resumedOn: student.injuryResumedOn,
       rules,
     }),
   }));
