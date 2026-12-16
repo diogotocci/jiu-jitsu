@@ -13,6 +13,8 @@ export const academies = pgTable('academies', {
   id: id(),
   name: text('name').notNull(),
   progressRules: jsonb('progress_rules').$type<ProgressRules>().notNull().default(DEFAULT_PROGRESS_RULES),
+  // Secret part of the sign-up link the teacher shares with new students. Rotating it kills the old link.
+  inviteCode: text('invite_code').unique(),
   createdAt: createdAt(),
 });
 
@@ -63,6 +65,8 @@ export const students = pgTable(
     progressAdjustment: integer('progress_adjustment').notNull().default(0),
     progressLockedPercent: integer('progress_locked_percent'),
     archivedAt: timestamp('archived_at', { withTimezone: true }),
+    // Set while a student who signed up through the invite link waits for the teacher's approval.
+    pendingSince: timestamp('pending_since', { withTimezone: true }),
     createdAt: createdAt(),
   },
   (table) => [index('students_email_idx').on(table.email), index('students_academy_idx').on(table.academyId)],
