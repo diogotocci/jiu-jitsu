@@ -52,12 +52,18 @@ export type ProgressInput = {
   /** While the teacher keeps the bar locked, it cannot pass this value. */
   lockedPercent: number | null;
   rules: ProgressRules;
+  /** Injury pause: while set, the bar does not drop for inactivity. */
+  pausedSince?: string | null;
+  /** Day the last pause ended; inactivity counts again only from then. */
+  resumedOn?: string | null;
 };
 
 export function computeProgress(input: ProgressInput) {
   const goal = classesPerDegree(input.belt, input.rules, { isKid: input.isKid });
   if (!goal) return null;
-  const classes = input.attendedInDegree + input.adjustment - inactivityPenalty(input.lastTrainingDate, input.today);
+  const lastActive = input.resumedOn && input.resumedOn > input.lastTrainingDate ? input.resumedOn : input.lastTrainingDate;
+  const penalty = input.pausedSince ? 0 : inactivityPenalty(lastActive, input.today);
+  const classes = input.attendedInDegree + input.adjustment - penalty;
   let percent = Math.min(100, Math.max(0, Math.round((classes / goal) * 100)));
   if (input.lockedPercent !== null) percent = Math.min(percent, input.lockedPercent);
   return { percent, goal, isReady: percent >= 100 };

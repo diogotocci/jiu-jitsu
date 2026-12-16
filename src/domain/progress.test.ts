@@ -67,3 +67,25 @@ describe('isKid', () => {
     expect(isKid(null, '2026-12-14')).toBe(false);
   });
 });
+
+describe('injury pause', () => {
+  const base = {
+    belt: 'blue',
+    isKid: false,
+    attendedInDegree: 25,
+    lastTrainingDate: '2026-09-01',
+    today: '2026-12-14',
+    adjustment: 0,
+    lockedPercent: null,
+    rules,
+  };
+
+  it('stops the inactivity penalty while the student is paused', () => {
+    expect(computeProgress({ ...base, pausedSince: null, resumedOn: null })?.percent).toBe(36);
+    expect(computeProgress({ ...base, pausedSince: '2026-09-10', resumedOn: null })?.percent).toBe(50);
+  });
+
+  it('counts inactivity again only from the day the pause ended', () => {
+    expect(computeProgress({ ...base, pausedSince: null, resumedOn: '2026-11-30' })?.percent).toBe(48);
+  });
+});
