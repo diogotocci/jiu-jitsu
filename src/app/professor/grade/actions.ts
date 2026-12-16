@@ -2,17 +2,13 @@
 
 import { revalidatePath } from 'next/cache';
 import { getDb } from '@/db/client';
-import { createSlot, deleteSlot, slotInput } from '@/server/schedule';
+import { createSlot, deleteSlot, readClassForm, slotInput } from '@/server/schedule';
 import { requireStaff } from '@/server/session';
 import type { FormState } from '../actions';
 
 export async function addSlot(_state: FormState, formData: FormData): Promise<FormState> {
   const member = await requireStaff();
-  const parsed = slotInput.safeParse({
-    weekday: formData.get('weekday'),
-    startTime: formData.get('startTime'),
-    title: formData.get('title'),
-  });
+  const parsed = slotInput.safeParse(readClassForm(formData));
   if (!parsed.success) return { error: parsed.error.issues[0].message };
   await createSlot(getDb(), member.academyId, parsed.data);
   revalidatePath('/professor/grade');

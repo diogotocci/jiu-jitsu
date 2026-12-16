@@ -9,7 +9,7 @@ import { describeExpiry } from '@/domain/feedback';
 import { getDb } from '@/db/client';
 import { listPresentStudentIds } from '@/server/attendance';
 import { listSessionFeedback, purgeExpiredFeedback } from '@/server/feedback';
-import { getSession } from '@/server/schedule';
+import { describeClassPlace, getSession } from '@/server/schedule';
 import { requireStaff } from '@/server/session';
 import { isUuid } from '@/server/viewer';
 import { listStudents } from '@/server/students';
@@ -37,7 +37,7 @@ export default async function ClassSessionPage({ params }: { params: Promise<{ i
       <header className="section">
         <h1>{session.title}</h1>
         <p className="muted">
-          {formatShortDate(session.date)}, {session.startTime}
+          {[`${formatShortDate(session.date)}, ${session.startTime}`, describeClassPlace(session)].filter(Boolean).join('. ')}
         </p>
       </header>
 

@@ -1,8 +1,9 @@
 import { ActionForm } from '@/components/action-form';
 import { addSlot } from '@/app/professor/grade/actions';
+import { ClassPlaceFields } from '@/components/class-place-fields';
 import { WEEKDAY_NAMES } from '@/domain/dates';
 
-export function SlotForm() {
+export function SlotForm(props: { team: { id: string; name: string }[]; locations: string[] }) {
   return (
     <ActionForm action={addSlot} submitLabel="Adicionar à grade" savedMessage="Aula adicionada." resetOnSuccess>
       <div className="field-row">
@@ -25,6 +26,7 @@ export function SlotForm() {
         Aula
         <input name="title" placeholder="Gi adulto, Kids, No-gi..." required />
       </label>
+      <ClassPlaceFields {...props} />
     </ActionForm>
   );
 }
