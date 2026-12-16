@@ -74,10 +74,8 @@ export function StudentForm({
       {canEditHealth ? (
         <label className="field">
           Saúde e lesões
-          <textarea name="healthNotes" rows={3} defaultValue={values.healthNotes ?? ''} required={isSignup} />
-          {isSignup ? (
-            <span className="muted">Lesões, cirurgias ou problemas de saúde. Se não tiver, escreva &quot;nenhum&quot;.</span>
-          ) : null}
+          <textarea name="healthNotes" rows={3} defaultValue={values.healthNotes ?? ''} />
+          {isSignup ? <span className="muted">Lesões, cirurgias ou problemas de saúde, se tiver.</span> : null}
         </label>
       ) : (
         <div className="field">

@@ -10,12 +10,11 @@ export const INVITE_COOKIE = 'invite_code';
 
 const required = (message: string) => z.string().trim().min(1, message);
 
-/** What a student fills in on the invite page. Everything is required except the nickname (Diogo, 16/12/2026). */
+/** What a student fills in on the invite page. Everything is required except the nickname and health (Diogo, 16/12/2026). */
 export const selfSignupInput = studentInput.omit({ email: true }).extend({
   birthDate: required('Informe a data de nascimento').pipe(studentInput.shape.birthDate),
   phone: required('Informe o telefone').max(40),
   emergencyContact: required('Informe o contato de emergência').max(200),
-  healthNotes: required('Informe lesões ou problemas de saúde (ou escreva "nenhum")').max(2000),
 });
 
 export type SelfSignupInput = z.infer<typeof selfSignupInput>;
