@@ -4,7 +4,14 @@ import { revalidatePath } from 'next/cache';
 import { dateInTimeZone } from '@/domain/dates';
 import { getDb } from '@/db/client';
 import { setInjuryPause } from '@/server/engagement';
-import { adjustProgress, fixedCommentsInput, promoteStudent, promotionInput, saveFixedComments } from '@/server/progress';
+import {
+  adjustProgress,
+  fixedCommentsInput,
+  promoteStudent,
+  promotionInput,
+  saveFixedComments,
+  setProgressPercent,
+} from '@/server/progress';
 import { requireStaff } from '@/server/session';
 import { z } from 'zod';
 import type { FormState } from '../../actions';
@@ -67,4 +74,13 @@ export async function toggleInjuryPause(studentId: string, paused: boolean) {
   await setInjuryPause(getDb(), { academyId: member.academyId, studentId, paused, today: dateInTimeZone(new Date()) });
   done(studentId);
   revalidatePath('/professor');
+}
+
+/** The teacher dragged the bar: the server turns the percentage into bonus classes. */
+export async function dragProgress(studentId: string, percent: number): Promise<FormState> {
+  const member = await requireStaff();
+  if (!Number.isInteger(percent) || percent < 0 || percent > 100) return { error: 'Valor inválido.' };
+  const saved = await setProgressPercent(getDb(), { academyId: member.academyId, studentId, today: dateInTimeZone(new Date()), percent });
+  if (!saved) return { error: 'Esse aluno não tem barra.' };
+  return done(studentId);
 }

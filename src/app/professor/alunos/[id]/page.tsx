@@ -52,10 +52,14 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
           </div>
         </section>
       ) : null}
-      <RankSummary student={student} progress={progress} attendance={attendance} />
+      <RankSummary student={student} progress={progress} attendance={attendance} isAdjustable />
       <WeekFeedback feedback={feedback} now={now} />
       <FixedCommentsForm student={student} />
-      <ProgressAdjustmentForm student={student} goal={progress?.goal ?? null} />
+      <ProgressAdjustmentForm
+        key={`${student.progressAdjustment}-${student.progressLockedPercent}`}
+        student={student}
+        goal={progress?.goal ?? null}
+      />
       <PromotionForm student={student} history={history} />
       <section className="section">
         <h2>Dados</h2>
