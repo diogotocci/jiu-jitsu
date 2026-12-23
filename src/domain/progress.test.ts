@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { classesPerDegree, computeProgress, DEFAULT_PROGRESS_RULES, inactivityPenalty, isKid } from './progress';
+import { adjustmentForPercent, classesPerDegree, computeProgress, DEFAULT_PROGRESS_RULES, inactivityPenalty, isKid } from './progress';
 
 const rules = DEFAULT_PROGRESS_RULES;
 
@@ -87,5 +87,38 @@ describe('injury pause', () => {
 
   it('counts inactivity again only from the day the pause ended', () => {
     expect(computeProgress({ ...base, pausedSince: null, resumedOn: '2026-11-30' })?.percent).toBe(48);
+  });
+});
+
+describe('adjustmentForPercent', () => {
+  const base = {
+    belt: 'blue',
+    isKid: false,
+    attendedInDegree: 25,
+    lastTrainingDate: '2026-12-14',
+    today: '2026-12-14',
+    adjustment: 0,
+    lockedPercent: null,
+    rules,
+  };
+
+  it('turns the percentage the teacher dragged to into bonus classes', () => {
+    expect(adjustmentForPercent(base, 70)).toEqual({ adjustment: 10, lockedPercent: null });
+    expect(adjustmentForPercent({ ...base, adjustment: 4 }, 50)).toEqual({ adjustment: 0, lockedPercent: null });
+    expect(adjustmentForPercent(base, 0)).toEqual({ adjustment: -25, lockedPercent: null });
+  });
+
+  it('accounts for the inactivity drop so the bar lands where it was dragged', () => {
+    const input = { ...base, lastTrainingDate: '2026-11-15' };
+    const { adjustment } = adjustmentForPercent(input, 50)!;
+    expect(computeProgress({ ...input, adjustment })?.percent).toBe(50);
+  });
+
+  it('moves the lock along with the bar', () => {
+    expect(adjustmentForPercent({ ...base, lockedPercent: 50 }, 80)).toEqual({ adjustment: 15, lockedPercent: 80 });
+  });
+
+  it('keeps the target between 0 and 100', () => {
+    expect(adjustmentForPercent(base, 140)).toEqual({ adjustment: 25, lockedPercent: null });
   });
 });

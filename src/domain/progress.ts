@@ -58,13 +58,30 @@ export type ProgressInput = {
   resumedOn?: string | null;
 };
 
+/** Classes that count toward the degree before the teacher's adjustment: attended minus the inactivity drop. */
+function earnedClasses(input: ProgressInput): number {
+  const lastActive = input.resumedOn && input.resumedOn > input.lastTrainingDate ? input.resumedOn : input.lastTrainingDate;
+  const penalty = input.pausedSince ? 0 : inactivityPenalty(lastActive, input.today);
+  return input.attendedInDegree - penalty;
+}
+
 export function computeProgress(input: ProgressInput) {
   const goal = classesPerDegree(input.belt, input.rules, { isKid: input.isKid });
   if (!goal) return null;
-  const lastActive = input.resumedOn && input.resumedOn > input.lastTrainingDate ? input.resumedOn : input.lastTrainingDate;
-  const penalty = input.pausedSince ? 0 : inactivityPenalty(lastActive, input.today);
-  const classes = input.attendedInDegree + input.adjustment - penalty;
+  const classes = earnedClasses(input) + input.adjustment;
   let percent = Math.min(100, Math.max(0, Math.round((classes / goal) * 100)));
   if (input.lockedPercent !== null) percent = Math.min(percent, input.lockedPercent);
   return { percent, goal, isReady: percent >= 100 };
+}
+
+/**
+ * The bonus (in classes) that puts the bar at `targetPercent`, for when the teacher drags the bar. A locked bar
+ * stays locked at the new value. Returns null for black belts, which have no bar.
+ */
+export function adjustmentForPercent(input: ProgressInput, targetPercent: number) {
+  const goal = classesPerDegree(input.belt, input.rules, { isKid: input.isKid });
+  if (!goal) return null;
+  const target = Math.min(100, Math.max(0, targetPercent));
+  const adjustment = Math.round((target / 100) * goal) - earnedClasses(input);
+  return { adjustment, lockedPercent: input.lockedPercent === null ? null : target };
 }

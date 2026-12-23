@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { classSessions } from '../db/schema';
 import { saveAttendance } from './attendance';
-import { adjustProgress, getProgressRules, listPromotions, listStudentProgress, promoteStudent, saveProgressRules } from './progress';
+import {
+  adjustProgress,
+  getProgressRules,
+  listPromotions,
+  listStudentProgress,
+  promoteStudent,
+  saveProgressRules,
+  setProgressPercent,
+} from './progress';
 import { createTestDb, insertStudent } from './test-db';
 
 const today = '2026-12-14';
@@ -43,6 +51,19 @@ describe('adjustProgress', () => {
     const [row] = await listStudentProgress(db, { academyId, today });
     expect(row.progress?.percent).toBe(20);
     expect(row.student.progressLockedPercent).toBe(20);
+  });
+});
+
+describe('setProgressPercent', () => {
+  it('puts the bar where the teacher dragged it, only inside the academy', async () => {
+    const { db, academyId } = await createTestDb();
+    const student = await insertStudent(db, academyId, { degreeSince: '2026-12-01' });
+    await attend(db, academyId, student.id, ['2026-12-10', '2026-12-12']);
+    expect(await setProgressPercent(db, { academyId, studentId: student.id, today, percent: 60 })).toBe(true);
+    const [row] = await listStudentProgress(db, { academyId, today });
+    expect(row.progress?.percent).toBe(60);
+    expect(row.student.progressAdjustment).toBe(10);
+    expect(await setProgressPercent(db, { academyId: crypto.randomUUID(), studentId: student.id, today, percent: 0 })).toBe(false);
   });
 });
 

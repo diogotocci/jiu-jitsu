@@ -1,7 +1,14 @@
 import { and, asc, desc, eq, isNull, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { BELTS, isPromotion, MAX_DEGREE } from '../domain/belts';
-import { computeProgress, isKid, type ProgressRules } from '../domain/progress';
+import {
+  adjustmentForPercent,
+  computeProgress,
+  DEFAULT_PROGRESS_RULES,
+  isKid,
+  type ProgressInput,
+  type ProgressRules,
+} from '../domain/progress';
 import { academies, attendances, classSessions, promotions, staff, students } from '../db/schema';
 import type { Database } from '../db/types';
 
@@ -32,7 +39,7 @@ export const promotionInput = z.object({
 
 export async function getProgressRules(db: Database, academyId: string): Promise<ProgressRules> {
   const [academy] = await db.select({ rules: academies.progressRules }).from(academies).where(eq(academies.id, academyId));
-  return academy.rules;
+  return academy?.rules ?? DEFAULT_PROGRESS_RULES;
 }
 
 export async function saveProgressRules(db: Database, academyId: string, rules: ProgressRules) {
@@ -66,10 +73,8 @@ export async function listStudentProgress(db: Database, options: { academyId: st
       .groupBy(students.id)
       .orderBy(asc(students.name)),
   ]);
-  return rows.map(({ student, attendedInDegree, lastClassInDegree }) => ({
-    student,
-    attendedInDegree,
-    progress: computeProgress({
+  return rows.map(({ student, attendedInDegree, lastClassInDegree }) => {
+    const input: ProgressInput = {
       belt: student.belt,
       isKid: isKid(student.birthDate, today),
       attendedInDegree,
@@ -80,8 +85,9 @@ export async function listStudentProgress(db: Database, options: { academyId: st
       pausedSince: student.injuryPausedSince,
       resumedOn: student.injuryResumedOn,
       rules,
-    }),
-  }));
+    };
+    return { student, attendedInDegree, input, progress: computeProgress(input) };
+  });
 }
 
 export async function saveFixedComments(db: Database, academyId: string, studentId: string, input: z.infer<typeof fixedCommentsInput>) {
@@ -107,6 +113,19 @@ export async function adjustProgress(
     .update(students)
     .set({ progressLockedPercent: row?.progress?.percent ?? 0 })
     .where(and(eq(students.academyId, academyId), eq(students.id, studentId)));
+}
+
+/** Moves the bar to the percentage the teacher dragged it to, by changing the bonus (and the lock, if any). */
+export async function setProgressPercent(db: Database, options: { academyId: string; studentId: string; today: string; percent: number }) {
+  const { academyId, studentId, today, percent } = options;
+  const [row] = await listStudentProgress(db, { academyId, today, studentId });
+  const next = row && adjustmentForPercent(row.input, percent);
+  if (!next) return false;
+  await db
+    .update(students)
+    .set({ progressAdjustment: next.adjustment, progressLockedPercent: next.lockedPercent })
+    .where(and(eq(students.academyId, academyId), eq(students.id, studentId)));
+  return true;
 }
 
 /** Gives a degree or belt: records it and restarts the bar for the new degree. Ranks never go down (9.12). */
